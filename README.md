@@ -160,6 +160,7 @@ AI tools that can be used to write the specifications:
 | Claude Code | Verified (run end to end) | `--host claude-code` (default). `CLAUDE.md` (root) is also placed as a pointer to the entry point |
 | Kiro IDE | Verified (run end to end on a small target; scope in [hosts/README.md](hosts/README.md)) | `--host kiro-ide` (read the generated `HOST-SETUP.md` before opening) |
 | Kiro CLI | Not verified (only some functions checked; not run end to end) | `--host kiro-cli` |
+| Codex CLI | Not verified (entry instructions and skill discovery checked; full pipeline and verifier isolation unverified) | `--host codex` (uses existing provider and model settings; read `HOST-SETUP.md` first) |
 
 For writing the specifications, AI tools not in this table are not supported. (The generated specifications can be handed to any AI agent.)
 Support status and measurement records are in [hosts/README.md](hosts/README.md) (Japanese).

@@ -16,6 +16,7 @@
 | `claude-code` | Claude Code 2.1.x | `verified-full` | 教訓 38（2 環境 × 3 回）＋ 完走試験 R1〜R4 | **既定**。`--host` 省略時はこれ |
 | `kiro-ide` | Kiro IDE 1.x | `verified-full` | `kiro-ide/MEASURED.md`（1.4.5 / 2026-10-21）＋ 完走試験 R5（1.4.5→1.4.26 / 2026-10-26） | R5 は jpetstore・Playbook なし・**小規模**（ノード 176・密度ブロック 329。R4 の約 4 分の 1）。Playbook の経路と HOLD-9 の (B)・(C) は試していない。329 ブロックのうち 82 は隔離の確かめを実施者が保存した出力に拠る（`kiro-ide/MEASURED.md` の R5 節）。**承認ダイアログが長時間の作業を止める**（手当ての `kiro-ide-allow.sh` は R5 の後に作り、未実測） |
 | `kiro-cli` | Kiro CLI 2.33.0（V2 / V3 エンジン。検証官の起動は V3 専用） | `placed-unverified` | `kiro-cli/MEASURED.md`（2.33.0 / 2026-10-21） | **測ったのは検証官の隔離と skill の読み込みだけ**。生成パイプライン全体は未実施 |
+| `codex` | Codex CLI 0.162.0 | `placed-unverified` | `codex/MEASURED.md`（2026-12-04） | Bedrock 経由の応答、ルートの指示書とスキルの認識を確認。全工程と検証官の機械的な隔離は未検証 |
 
 **ここに無いホストは「未対応」である。** 「置いてみたが測っていない」ものを足す場合は
 `SUPPORT_LEVEL=placed-unverified` と**明示**し、`MEASURED.md` に未測定であることを書く

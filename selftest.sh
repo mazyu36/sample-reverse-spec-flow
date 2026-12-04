@@ -1760,6 +1760,7 @@ else
   ng "★init.sh --host=kiro-cli が失敗した: $(tail -3 "$WORK/kcli-init.log" 2>/dev/null | tr '\n' ' ')"
 fi
 VG_KIRO="$_KCREPO/spec-extraction/03-audit/kiro-verify.sh"
+. "$SCRIPT_DIR/hosts/codex/selftest.sh"
 check "claude-code: 検証官の定義とパス制限 hook が置かれる（hook は実行可能）" \
   bash -c '[ -f "$1" ] && [ -x "$2" ]' _ "$VG_AGENT" "$VG_HOOK"
 check "kiro-cli: 検証官の起動スクリプトが 03-audit/ に置かれる（実行可能）" test -x "$VG_KIRO"
@@ -1771,15 +1772,15 @@ check "claude-code: 他ホストの配置物を置かない（.kiro/ と kiro-ve
 # shellcheck source=hosts/_place-common.sh
 PLACE_COMMON_FUNCS_ONLY=1 . "$SCRIPT_DIR/hosts/_place-common.sh"   # 関数だけを読む（配置は行わない）
 _pp_bad=""
-for _hn in claude-code kiro-ide kiro-cli; do
-  case "$_hn" in claude-code) _pp_repo="$SPEC_REPO" ;; kiro-ide) _pp_repo="$_KREPO" ;; kiro-cli) _pp_repo="$_KCREPO" ;; esac
+for _hn in claude-code kiro-ide kiro-cli codex; do
+  case "$_hn" in claude-code) _pp_repo="$SPEC_REPO" ;; kiro-ide) _pp_repo="$_KREPO" ;; kiro-cli) _pp_repo="$_KCREPO" ;; codex) _pp_repo="$_CDXREPO" ;; esac
   _pp=$(_placed_paths_of "$SCRIPT_DIR/hosts/$_hn/profile.env")   # パーサの正本は hosts/_place-common.sh（複製しない）
   [ -n "$_pp" ] || _pp_bad="${_pp_bad} ${_hn}(PLACED_PATHS が空)"
   for _p in $_pp; do [ -e "$_pp_repo/$_p" ] || _pp_bad="${_pp_bad} ${_hn}:${_p}(置かれていない)"; done
   case " $_pp " in *" HOST.md "*|*" HOST-SETUP.md "*) _pp_bad="${_pp_bad} ${_hn}(HOST.md/HOST-SETUP.md は共通部分が置くので書かない)";; esac
 done
 [ -z "$_pp_bad" ] \
-  && ok "各 harness の PLACED_PATHS が宣言したものは実際に置かれている（3 harness）" \
+  && ok "各 harness の PLACED_PATHS が宣言したものは実際に置かれている" \
   || ng "★PLACED_PATHS の宣言と配置が食い違う:${_pp_bad}"
 check "hosts/_template/profile.env に PLACED_PATHS の欄がある（新ホストが宣言を忘れない）" \
   grep -q '^PLACED_PATHS=' "$SCRIPT_DIR/hosts/_template/profile.env"

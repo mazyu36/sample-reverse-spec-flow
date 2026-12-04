@@ -158,6 +158,7 @@ AI ツールが自動で読み込むファイルは、ツールや版によっ�
 | Claude Code | 検証済み（最後まで完走） | `--host claude-code`（既定）。入口への導線として `CLAUDE.md`（ルート）も置きます |
 | Kiro IDE | 検証済み（小規模な対象で完走。範囲は [hosts/README.md](hosts/README.md)） | `--host kiro-ide`（開く前に、生成される `HOST-SETUP.md` を読んでください） |
 | Kiro CLI | 未検証（一部の機能のみ確認。全工程は未実施） | `--host kiro-cli` |
+| Codex CLI | 未検証（指示書とスキルの認識を確認。全工程と検証官の隔離は未検証） | `--host codex`（既存の接続先・モデル設定を使用。開始前に `HOST-SETUP.md` を読みます） |
 
 仕様書を作る側で、表に無い AI ツールは未対応です（作った仕様書は、どの AI エージェントにも渡せます）。
 対応状況と測定の記録は [hosts/README.md](hosts/README.md) にあります。
