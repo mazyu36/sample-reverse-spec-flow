@@ -30,6 +30,12 @@ check "codex: Docker 実行ファイルの配置が元と一致する" \
   bash -c 'cmp -s "$1/hosts/codex/container-run.py" "$2/spec-extraction/03-audit/codex-container/container-run.py" && cmp -s "$1/hosts/codex/container.Dockerfile" "$2/spec-extraction/03-audit/codex-container/container.Dockerfile"' _ "$SCRIPT_DIR" "$_CDXREPO"
 check "codex: verified-full は実測した Phase4 完走と原典不変の記録を持つ" \
   python3 -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]); d=json.loads((p/"hosts/codex/verification/r1/summary.json").read_text()); assert d["status"]=="passed" and d["phase4"]["exit_code"]==0 and d["phase4"]["fail"]==0 and d["phase4"]["incomplete"]==0 and d["source_unchanged"]; assert d["scope"]["purpose"]=="maintenance" and d["scope"]["runtime"]=="explicit Docker boundary"' "$SCRIPT_DIR"
+check "codex: 日英 README の検証済み表示が実測範囲と対応レベルに一致する" \
+  python3 -c 'import pathlib,re,sys; p=pathlib.Path(sys.argv[1]); assert "SUPPORT_LEVEL=verified-full" in (p/"hosts/codex/profile.env").read_text()
+for name,status in [("README.md","Verified"),("README_ja.md","検証済み")]:
+ row=next(line for line in (p/name).read_text().splitlines() if re.match(r"^\| Codex CLI \|",line))
+ assert row.split("|")[2].strip().startswith(status),name
+ assert all(value in row for value in ("Linux aarch64","Docker","Bedrock","maintenance","hosts/codex/MEASURED.md")),name' "$SCRIPT_DIR"
 check "codex: 配置した Python 実行ファイルの構文が有効" \
   python3 -c 'import ast,pathlib,sys; ast.parse(pathlib.Path(sys.argv[1]).read_text())' "$_CDXREPO/spec-extraction/03-audit/codex-container/container-run.py"
 check "source-index: 参照件数が path:line の集計で、SPEC-ID を含まないことを表示する" \
