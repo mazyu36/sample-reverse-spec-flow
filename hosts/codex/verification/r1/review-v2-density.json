@@ -1,0 +1,135 @@
+{
+  "lens": "density",
+  "source_commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+  "verdict": "UPHELD",
+  "source_first_enumeration": [
+    {
+      "element": "Initialization and lifetime",
+      "behavior": "Construction assigns integer zero to the receiver; instances have independent state. Calling __init__ again resets that receiver. There is no persistence operation.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:7",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23"
+      ]
+    },
+    {
+      "element": "Exact-type rejection",
+      "behavior": "add rejects every delta whose exact type is not built-in int, including both bool values, int subclasses, floats, strings and None; annotations do not coerce inputs.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:11",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:17"
+      ]
+    },
+    {
+      "element": "Predicate sequencing",
+      "behavior": "The or predicate short-circuits: a non-int is rejected without evaluating its less-than comparison. Only exact ints reach delta < 0.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10"
+      ]
+    },
+    {
+      "element": "Range rejection and exception",
+      "behavior": "A negative exact int raises ValueError with message delta must be a nonnegative integer. Both rejection predicates reach the same raise before accessing or mutating accumulator state.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:11",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:12"
+      ]
+    },
+    {
+      "element": "Successful mutation",
+      "behavior": "Zero and positive exact ints are accepted. add increments existing receiver state and returns its new value; successive successful calls accumulate. No application maximum is imposed.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:12",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:13",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:9",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:11",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:12"
+      ]
+    },
+    {
+      "element": "Failure preserves state",
+      "behavior": "Rejected delta leaves an ordinary receiver unchanged; a caller can catch ValueError and continue reading or updating the same instance.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:11",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:14",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:18",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:20"
+      ]
+    },
+    {
+      "element": "Read and state assumptions",
+      "behavior": "value returns the current attribute without mutation or validation. _value is an ordinary assignable attribute, so its nonnegative-integer invariant assumes initialization and supported add usage without outside reassignment.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:7",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:12",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:16"
+      ]
+    },
+    {
+      "element": "CLI argument contract",
+      "behavior": "main uses a default ArgumentParser with one required positional delta converted using int. Default parsing handles help, missing/malformed/extra arguments and unknown options before any Counter is constructed.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:20",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:21",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:22",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23"
+      ]
+    },
+    {
+      "element": "CLI negative input and exception sequencing",
+      "behavior": "A parsed negative integer reaches add on a freshly constructed Counter and raises ValueError. main has no exception handler. add is evaluated before json.dumps and print, so this failure produces no success JSON.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:11",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:22",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:24"
+      ]
+    },
+    {
+      "element": "CLI success and JSON",
+      "behavior": "Each successful invocation creates fresh state, adds its parsed delta once, serializes a dict with the sole value field using json.dumps defaults, and prints the JSON plus a newline. Serialization precedes print. main implicitly returns None on normal completion.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:24"
+      ]
+    },
+    {
+      "element": "Import versus script execution",
+      "behavior": "Direct script execution calls main through the __main__ guard; ordinary import defines the class and function without invoking main.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:27",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:28"
+      ]
+    },
+    {
+      "element": "Evidence scope",
+      "behavior": "The tests cover initialization, accumulation and rejection/state preservation for -1, True, 1.5 and string 1. README identifies counter.py as the complete production scope and tests as evidence.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:6",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:9",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:14",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md:3",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md:5"
+      ]
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "Source-first static review: counter.py, test_counter.py and README.md were read before any generated specification or graph content. No application or test execution was performed; producer execution claims were not adopted.",
+    "UPHELD is limited to maintenance behavioral depth: no known source contradiction or material missing branch was found. Exact-int rejection, bool/subclass rejection and zero are explicit in /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:37 and :57; mutation/error order in /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:24 and :36; externally mutable state, reinitialization and instance lifetime in /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:27; CLI parsing, help, errors and JSON in /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:39, :51, :58, :59 and :60. The exact predicate and no-coercion contract adequately capture short-circuit rejection at this maintenance scope without requiring separate implementation-level prose.",
+    "Graph registry contains eight node rows at /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:8, :13, :14, :15, :16, :17, :22 and :23, and fifteen edge rows at lines 32-46. The five authored specification documents reference eighteen distinct analysis IDs (ARCH-01; REQ-01 through REQ-04; API-01 through API-05; BHV-01 through BHV-03; DATA-01 through DATA-02; NFR-01 through NFR-03). These counts do not establish behavioral completeness or validate the unmounted analysis definitions.",
+    "Review read the five authored specs, cross-cutting.md, index.md, source-index.md, specs/AGENTS.md and code-graph.md. Directory filenames were listed for discovery; graph helper scripts, enumeration reports, roadmap/work-plan content, templates and other artifacts were not read. Producer analysis, worklogs, density ledger, anomaly register and gate results were outside the authorized evidence scope and were not inspected. No runtime client settings/auth, OS baseline or web resources were inspected.",
+    "The provided commit identifier is recorded as supplied; repository commit identity was not independently verified. Static reasoning uses the standard Python/argparse/json semantics selected by the source; runtime-version-dependent limits, exact diagnostic wording and producer probe outcomes were not independently measured.",
+    "Draft/unverified status and absent dedicated Density Verify are not themselves counterexamples under the requested maintenance scope. This verdict neither promotes the documents to verified nor claims rebuild/full-density readiness; the draft caveat remains explicit at /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:77."
+  ]
+}

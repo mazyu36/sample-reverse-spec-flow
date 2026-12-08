@@ -22,15 +22,23 @@ for _d in "$SCRIPT_DIR"/skills/*/; do
 done
 check "codex: 共通スキルの本文が同一で、生成先の git 管理に含まれる" test "$_cdx_skills_ok" -eq 1
 
-check "codex: 未検証の対応レベルを明示し、機械的な隔離のない結果を区別する" \
-  bash -c 'grep -qx "SUPPORT_LEVEL=placed-unverified" "$1/hosts/codex/profile.env" && grep -q "verifier: prompt-isolated" "$2/HOST.md" && grep -q "未実装" "$1/hosts/codex/MEASURED.md"' _ "$SCRIPT_DIR" "$_CDXREPO"
+check "codex: Docker の機械的な隔離と、使えない場合の指示による分離を区別する" \
+  bash -c 'grep -q "verifier: subagent-isolated" "$1/HOST.md" && grep -q "verifier: prompt-isolated" "$1/HOST.md" && grep -q "実行に必要な例外" "$1/HOST.md"' _ "$_CDXREPO"
 check "codex: --list-hosts で対応レベルが表示される" \
-  bash -c '"$1/init.sh" --list-hosts | grep -qE "^  codex[[:space:]]+placed-unverified"' _ "$SCRIPT_DIR"
+  bash -c 'level=$(sed -n "s/^SUPPORT_LEVEL=//p" "$1/hosts/codex/profile.env"); "$1/init.sh" --list-hosts | grep -qE "^  codex[[:space:]]+$level"' _ "$SCRIPT_DIR"
+check "codex: Docker 実行ファイルの配置が元と一致する" \
+  bash -c 'cmp -s "$1/hosts/codex/container-run.py" "$2/spec-extraction/03-audit/codex-container/container-run.py" && cmp -s "$1/hosts/codex/container.Dockerfile" "$2/spec-extraction/03-audit/codex-container/container.Dockerfile"' _ "$SCRIPT_DIR" "$_CDXREPO"
+check "codex: verified-full は実測した Phase4 完走と原典不変の記録を持つ" \
+  python3 -c 'import json,pathlib,sys; p=pathlib.Path(sys.argv[1]); d=json.loads((p/"hosts/codex/verification/r1/summary.json").read_text()); assert d["status"]=="passed" and d["phase4"]["exit_code"]==0 and d["phase4"]["fail"]==0 and d["phase4"]["incomplete"]==0 and d["source_unchanged"]; assert d["scope"]["purpose"]=="maintenance" and d["scope"]["runtime"]=="explicit Docker boundary"' "$SCRIPT_DIR"
+check "codex: 配置した Python 実行ファイルの構文が有効" \
+  python3 -c 'import ast,pathlib,sys; ast.parse(pathlib.Path(sys.argv[1]).read_text())' "$_CDXREPO/spec-extraction/03-audit/codex-container/container-run.py"
+check "source-index: 参照件数が path:line の集計で、SPEC-ID を含まないことを表示する" \
+  bash -c 'cd "$1" && bash spec-extraction/03-audit/gates.sh source-index >/dev/null && grep -q "path:line 参照（SPEC-IDリンクを除外" specs/source-index.md' _ "$_CDXREPO"
 
 mkdir -p "$_CDXREPO/.codex"
 printf 'model_provider = "existing-provider"\nmodel = "existing-model"\n' > "$_CDXREPO/.codex/config.toml"
 cp "$_CDXREPO/.codex/config.toml" "$WORK/codex-config-before.toml"
-if ( SPEC_REPO="$_CDXREPO"; SKILLS_SRC="$SCRIPT_DIR/skills"; . "$SCRIPT_DIR/hosts/codex/placement.sh" ) > "$WORK/codex-place.log" 2>&1 \
+if ( SPEC_REPO="$_CDXREPO"; WROOT="$_CDXREPO/spec-extraction"; HOST_DIR="$SCRIPT_DIR/hosts/codex"; SKILLS_SRC="$SCRIPT_DIR/skills"; . "$SCRIPT_DIR/hosts/codex/placement.sh" ) > "$WORK/codex-place.log" 2>&1 \
    && cmp -s "$WORK/codex-config-before.toml" "$_CDXREPO/.codex/config.toml"; then
   ok "codex: 再配置しても既存のプロバイダーとモデル設定を変更しない"
 else

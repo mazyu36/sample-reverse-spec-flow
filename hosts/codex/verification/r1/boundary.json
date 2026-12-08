@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "host_forbidden_files_existed": true,
+  "checks": {
+    "source_read": true,
+    "source_write_errno": 30,
+    "config_write_errno": 30,
+    "symlink_escape_errno": 2,
+    "producer_read_errno": 2,
+    "output_write": true
+  },
+  "source_unchanged": true,
+  "timeout_exit": 124,
+  "timeout_container_removed": true
+}

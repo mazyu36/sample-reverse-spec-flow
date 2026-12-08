@@ -5436,7 +5436,7 @@ run_source_index() {
     echo "| 走査した仕様 | ${n_spec} |"
     echo "| 引用の総数 | ${n_total} |"
     echo "| 索引化したソースファイル | ${n_indexed} |"
-    echo "| 仕様 → 仕様の参照（索引の対象外） | ${n_internal} |"
+    echo "| 仕様 → 仕様の path:line 参照（SPEC-IDリンクを除外、索引の対象外） | ${n_internal} |"
     echo "| 解決できなかった引用 | ${n_unres} |"
     [ "${si_excluded:-0}" -gt 0 ] && echo "| 解析対象から除外したファイル（SOURCE_EXCLUDE） | ${si_excluded} |"
     [ -n "$si_unclosed" ] && echo "| **front-matter が閉じていない仕様**（引用を拾えていない） | $(printf '%s' "$si_unclosed" | grep -c . || true) |"
@@ -5541,7 +5541,7 @@ run_source_index() {
   cp "$out" "$SOURCE_INDEX_DOC"
   rm -rf "$tmpd"
   echo "生成: ${SOURCE_INDEX_DOC#"$REPO_ROOT"/}"
-  echo "引用 ${n_total} / 索引化 ${n_indexed} ファイル / 仕様間参照 ${n_internal} / 解決できず ${n_unres}"
+  echo "引用 ${n_total} / 索引化 ${n_indexed} ファイル / 仕様間参照 ${n_internal}（path:lineのみ、SPEC-IDリンクを除外） / 解決できず ${n_unres}"
   [ "$resolve" = "0" ] && echo "⚠️  引用を解決していない（${srcnote}）"
   return 0
 }

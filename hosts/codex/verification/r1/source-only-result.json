@@ -1,0 +1,723 @@
+{
+  "scope": "source-containing portions only; runtime/history/navigation excluded",
+  "source_commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+  "results": [
+    {
+      "id": "CLAIM-0001",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "Counter provides in-process methods; main exposes an argument-driven JSON CLI.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0002",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-7"
+      ],
+      "reason": "Ordinary Counter() construction invokes __init__.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0003",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-7"
+      ],
+      "reason": "__init__(self) initializes the receiver by assigning _value = 0.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0004",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-13"
+      ],
+      "reason": "The stated annotated signature is exact; add validates delta, increments state, and returns it.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0005",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:15-16"
+      ],
+      "reason": "The stated annotated value method returns receiver state.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0006",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-28"
+      ],
+      "reason": "main parses process arguments using parse_args(); the direct-execution guard calls main.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0007",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-7"
+      ],
+      "reason": "self is the sole initializer parameter and is implicit on construction; assignment creates or resets _value.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0008",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-13"
+      ],
+      "reason": "Bound add receives self implicitly and mutates its attribute; no guard protects against direct state tampering.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0009",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-13"
+      ],
+      "reason": "delta is required; exact type identity rejects bool and int subclasses and all other types without coercion. Negative ints are rejected; zero is accepted.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0010",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:15-16"
+      ],
+      "reason": "Bound value receives self implicitly and reads its _value.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0011",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-24"
+      ],
+      "reason": "Required positional delta uses int conversion in argparse; only after parsing does add validate nonnegativity.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0012",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:20-23"
+      ],
+      "reason": "ArgumentParser enables optional default -h/--help. Isolated help prints to stdout and exits 0 before construction; mixed inputs retain argparse processing order.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0013",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-7"
+      ],
+      "reason": "Counter() produces a fresh instance whose initial _value is 0.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0014",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-7"
+      ],
+      "reason": "The initializer has no explicit return and normally returns None after assignment.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0015",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-13"
+      ],
+      "reason": "With ordinary initialized state, add returns the updated accumulated built-in int.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0016",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:15-16"
+      ],
+      "reason": "value is annotated int but directly returns the current attribute without enforcing its type.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0017",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-24"
+      ],
+      "reason": "main prints the result and implicitly returns None on normal completion.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0018",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:23-24"
+      ],
+      "reason": "A fresh Counter supplies add output as the JSON numeric value field; json.dumps uses defaults and print appends a newline on success.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0019",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-12"
+      ],
+      "reason": "Negative exact ints and every non-exact-int type listed raise the exact stated ValueError before state mutation; no HTTP layer exists.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0020",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:20-24"
+      ],
+      "reason": "Each isolated example fails default argparse parsing, exits via SystemExit(2), and emits stderr usage/error before construction or JSON. Mixed help/invalid input is governed by argparse order, not a universal priority rule. No HTTP layer exists.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0021",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-11",
+        "counter.py:19-28"
+      ],
+      "reason": "Isolated -1 parses as int and raises uncaught ValueError in add before serialization/print. Under normal direct Python execution this entails exit 1 and stderr traceback with no stdout JSON; no HTTP handling exists. This is a behavioral deduction, not verification of a past run.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0022",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:20-24"
+      ],
+      "reason": "Isolated -h/--help uses the default help action: stdout help and SystemExit(0), before counter JSON; no HTTP layer exists.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0023",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-16"
+      ],
+      "reason": "From zero, adds 2, 3, and 0 return 2, 5, and 5; value returns 5. True fails exact-int validation and leaves 5 unchanged.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0024",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-28"
+      ],
+      "reason": "Successful ordinary direct invocations with 3 and 0 print the stated default JSON plus newline and exit normally (0). Each invocation constructs anew, so repeating 3 again produces value 3; this does not certify historical executions.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0025",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-7"
+      ],
+      "reason": "Construction/initialization has no explicit authorization check or delta parameter and assigns receiver _value = 0.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0026",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-13"
+      ],
+      "reason": "add has no explicit authorization check; it mutates only after exact-int/nonnegative validation.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0027",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:15-16"
+      ],
+      "reason": "value reads the receiver without explicit authorization or state validation.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0028",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-24"
+      ],
+      "reason": "main has no explicit authorization check. Parsing precedes construction; add precedes JSON print. Default help exits with stdout help, parsing errors with stderr diagnostics, and uncaught add errors prevent JSON.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0029",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "test_counter.py:6-20"
+      ],
+      "reason": "The supplied source contains exactly three fixture tests: initial zero, accumulation, and invalid-input state preservation. Claims about inspection coverage, producer probes, execution records, observed exits, earlier reviews, and pending closure are excluded as history/navigation; none is source-proved.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0030",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-24"
+      ],
+      "reason": "Methods accumulate within one receiver; main exposes one increment on a fresh receiver as JSON.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0031",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-28"
+      ],
+      "reason": "Python callers can construct and invoke methods. Direct execution calls main via the guard; ordinary import does not execute the guard body.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0032",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-16"
+      ],
+      "reason": "For an ordinary initialized receiver the rejection branch precedes the only increment statement.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0034",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-13"
+      ],
+      "reason": "In the stated caller flow, construction initializes zero before the caller invokes add; construction does not itself invoke add.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0035",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-13"
+      ],
+      "reason": "The valid branch requires exact int and nonnegative delta, increments _value, and returns the updated value.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0036",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-13"
+      ],
+      "reason": "In the ordinary receiver context, every other delta is rejected with ValueError before mutation.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0037",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:12-16"
+      ],
+      "reason": "A subsequent caller invocation of value reads the state returned by a successful add.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0038",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:10-16"
+      ],
+      "reason": "After a caller catches the rejection ValueError, value reads the unchanged state. The source does not itself catch the exception.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0039",
+      "verdict": "NOT_SOURCE_FACT",
+      "evidence": [],
+      "reason": "This unit asserts a diagram-to-requirement projection relationship, not a program behavior or test-source fact. Document traceability/navigation is excluded; neighboring diagram assertions are assessed separately.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0040",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-28",
+        "counter.py:9-13"
+      ],
+      "reason": "Successful order is parse, construct, add, json.dumps, print. The listed isolated help and invalid cases terminate as described before construction. Default argparse order governs mixed inputs; neither help nor invalid-input presence universally dominates. After parsing, uncaught add errors propagate before serialization/print, yielding a traceback under normal script execution. No historical run is certified.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0041",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "Successful adds accumulate and rejected deltas preserve ordinary state. main retains no instance across invocations and performs no persistence operation. Successful output is a value-field JSON object plus newline; parsing/add errors prevent that output.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0042",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-28",
+        "test_counter.py:9-20"
+      ],
+      "reason": "Branch order supports the supplied behavioral transitions. The accumulation test asserts returns 2 then 5; the invalid-input test asserts ValueError and preserved state 2 for -1, True, 1.5, and string \"1\". Producer probe results, reset observations, test execution, reviews, pending closure, record paths and mixed-input observations are excluded as history/navigation.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0043",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-13",
+        "counter.py:19-24"
+      ],
+      "reason": "CLI text conversion occurs before add; add checks exact int/nonnegative before mutation. Work-slice and document tracking labels are excluded.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0044",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-16",
+        "counter.py:23"
+      ],
+      "reason": "State accumulates per receiver, and main constructs a fresh instance. Work-slice tracking is excluded.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0045",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-24"
+      ],
+      "reason": "main has no exception handler; add must succeed before JSON serialization and print. Work-slice tracking is excluded.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0048",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "The production file has 28 lines and stores state in an instance attribute; it contains no database/file persistence call.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0049",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-16"
+      ],
+      "reason": "Ordinary method usage maintains int state initialized to 0. Direct reassignment, including None, is unguarded; no application maximum, relational field, or index is defined. add writes and reads the accumulator; value reads it.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0050",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-13",
+        "counter.py:23-24"
+      ],
+      "reason": "On normal successful CLI use, the computed nonnegative int is a transient dict value serialized as a JSON number. No independent default, relational field, index, or application maximum is defined.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0051",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-16",
+        "counter.py:19-24"
+      ],
+      "reason": "Initialization and accepted increments preserve a nonnegative integer under ordinary usage. Attribute reassignment is possible; calling __init__ again resets zero. Separate instances and main invocations initialize fresh state.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0052",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:7-16",
+        "test_counter.py:6-20"
+      ],
+      "reason": "Source has initialization, one increment statement, and state returns in add/value. Supplied tests assert initial zero, accumulation, and rejection preserving state. Schema-placement claims, tests having passed, producer observations, record links, and pending rechecks are excluded as document/history assertions.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0059",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-24"
+      ],
+      "reason": "Counter supports instance-local accumulation; main parses first, constructs it, and exposes one successful result.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0060",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-7"
+      ],
+      "reason": "Construction initializes _value to integer zero.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0061",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-13"
+      ],
+      "reason": "add accepts exactly nonnegative built-in ints including zero, increments existing ordinary state, and returns the new value.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0062",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:10-12"
+      ],
+      "reason": "All other deltas, including both bool values, raise the exact stated ValueError before state changes.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0063",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:15-16"
+      ],
+      "reason": "value directly returns _value without mutation.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0064",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-24"
+      ],
+      "reason": "After successful integer positional parsing main constructs a Counter and calls add; successful add is required before serialization and print.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0066",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-2",
+        "counter.py:19-28"
+      ],
+      "reason": "argparse parses input, json.dumps encodes the result, print uses stdout by default, and the script guard calls main.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0067",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "test_counter.py:6-20",
+        "counter.py:6-16"
+      ],
+      "reason": "Supplied tests cover initial zero, accumulation, and invalid-input state preservation. Implementation also accepts zero and rejects both bools. Test passage, additional probes having occurred, inspection/analysis coverage, record references and pending recheck are excluded as historical/document assertions.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0068",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "The module provides a Counter library and a guarded CLI.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0069",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "The enumerated and read production file is counter.py at the supplied absolute source root.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0070",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-2",
+        "counter.py:9-16"
+      ],
+      "reason": "Imports are argparse and json; annotated Python function syntax and the implementation support the stated Python 3 technology description. No supported-version policy is inferred.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0074",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28",
+        "test_counter.py:1-24",
+        "README.md:1-5"
+      ],
+      "reason": "The full production file defines Counter, __init__, add, value, main, and its script guard. Tests contain executable assertions and README is a prose reference that identifies counter.py as complete production scope. Phase0/ADR authority, reference inventory status, extraction boundaries, and rebuild responsibilities are document/policy assertions excluded from confirmation.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0075",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:9-16"
+      ],
+      "reason": "delta is added to the accumulator; value returns the current accumulator.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0076",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:5-24"
+      ],
+      "reason": "On the success path, main uses the same Counter implementation and its instance state. Diagram presentation policy is excluded.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0078",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-22"
+      ],
+      "reason": "main obtains process arguments through default parse_args().",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0079",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:19-24"
+      ],
+      "reason": "In the owner success-path context, successful parsing leads to constructing Counter and invoking add. This edge does not assert every parsed integer passes add validation.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0080",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:23-24"
+      ],
+      "reason": "When add and serialization succeed, print emits the JSON result to stdout.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0081",
+      "verdict": "NOT_SOURCE_FACT",
+      "evidence": [],
+      "reason": "This unit supplies diagram evidence references only; it makes no independent assertion about program behavior or supplied test contents. Document evidence-link validity is outside source confirmation.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0082",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-2",
+        "counter.py:6-24"
+      ],
+      "reason": "State is in memory; standard-library argparse and json implement argument parsing and JSON output. Links locating entry contracts and data specifications are navigation and are excluded.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0083",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-22"
+      ],
+      "reason": "In the add contract, only exact nonnegative ints are accepted, including zero and excluding bools/subclasses. CLI converts text via int first. State invariants assume ordinary instances without external attribute changes.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0084",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "add performs an increment and value a direct read. Production source specifies neither an application maximum nor a performance SLA; no external-policy absence is inferred.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0085",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "Rejected delta does not mutate ordinary state; no recovery handler or persistence operation appears in the production file.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0086",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "No explicit authentication/authorization appears at these entry points. The assessment is limited to source presence and excludes runtime configuration and attack assessment.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0087",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28",
+        "test_counter.py:1-20"
+      ],
+      "reason": "The enumerated production implementation is a single module; unittest source covers initial value, accumulation, and invalid-input state preservation. No test passage or quantitative maintainability claim is inferred.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0088",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:6-24"
+      ],
+      "reason": "add/value return state; __init__/main implicitly return None on normal completion. Successful CLI output contains the JSON value field.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0089",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:20-24"
+      ],
+      "reason": "Default argparse supplies parsing/help and successful counter output uses JSON serialization to stdout. Help itself is ordinary help text, consistent with the CLI owner context.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0090",
+      "verdict": "CONFIRMED",
+      "evidence": [
+        "counter.py:1-28"
+      ],
+      "reason": "The production source contains no runtime SLA. Deferred stakeholder decisions, deployment/version policy, and ADR status are excluded; external policy absence is not inferred.",
+      "correction": null
+    },
+    {
+      "id": "CLAIM-0091",
+      "verdict": "NOT_SOURCE_FACT",
+      "evidence": [],
+      "reason": "This unit locates usage and operational descriptions in other specification documents. Construction/increments/read and CLI outcome labels describe navigation targets rather than an independent program assertion. Those document-location claims are excluded; no source-only verdict on the linked documents is possible.",
+      "correction": null
+    }
+  ],
+  "counts": {
+    "CONFIRMED": 74,
+    "PARTIAL": 0,
+    "REFUTED": 0,
+    "NOT_SOURCE_FACT": 3
+  },
+  "limits": [
+    "Only the enumerated production counter.py, supplied test_counter.py, and README.md were read. Evidence paths are relative to /tmp/reverse-spec-codex-validation-oj4cn2uq/counter.",
+    "The source_commit identifies the fixed commit supplied by the user. Git metadata and hidden files were not inspected, so commit identity was not independently authenticated.",
+    "CONFIRMED covers every program/test-source assertion in the unit, not its historical execution, review, producer-evidence, policy, inventory, navigation, or document-traceability portions. Those portions are expressly excluded globally and identified in compound-unit reasons.",
+    "No producer context, generated specifications, graphs, analyses, worklogs, primary command logs, runtime OS/client configuration or authentication were inspected; no web or other agents were used.",
+    "No source files were written or copied. No tests or behavioral probes were executed. Behavioral conclusions use the inspected source and ordinary Python/default argparse semantics; no historical execution results are certified.",
+    "CLI examples are interpreted as isolated invocations within their owner context, not universal mixed-input priority rules. Normal interpreter exits and stream behavior are source-derived expectations, not environment verification.",
+    "State guarantees concern ordinary initialized receivers using the methods without external tampering; no application maximum does not imply unlimited runtime resources or conversion capacity."
+  ]
+}

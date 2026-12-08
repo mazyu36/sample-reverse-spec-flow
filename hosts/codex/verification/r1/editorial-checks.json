@@ -1,0 +1,102 @@
+{
+  "tool": "yomiyasu",
+  "version": "3.4.1",
+  "upstream_commit": "3979c750b5e1fe9892bd47bb354f0fb51d534ff2",
+  "performed": [
+    "manual top-to-bottom reading",
+    "per-change six-point meaning review",
+    "lint",
+    "diff",
+    "final SHA-256 verification"
+  ],
+  "records": [
+    {
+      "run_id": "20261208T061723Z-0dc60dea",
+      "attempt": 2,
+      "record_sha256": "945b0816e48a8e7077f93ac23f39819bebdf5ad8505659d36d79640af443a8c7",
+      "document": "hosts/codex/entry.md",
+      "document_sha256": "a161121d9b0552fe49e86597f1ccb62ebe880e3b907d1d9ab7cc1234b9c2e8bf",
+      "checks": [
+        "lint",
+        "diff"
+      ],
+      "result": "executed",
+      "meaning_risk_count": 0
+    },
+    {
+      "run_id": "20261208T061931Z-094189ec",
+      "attempt": 1,
+      "record_sha256": "71a43f3cce62b0511828e9a03139192aececf78eeb4d5e51e995edfcd1207303",
+      "document": "hosts/codex/entry.md",
+      "document_sha256": "888ea5480cabe5692f6824bd3013726c4248b6a3ac56ab9a69ce62314e2f0afb",
+      "checks": [
+        "lint",
+        "diff"
+      ],
+      "result": "executed",
+      "meaning_risk_count": 1
+    },
+    {
+      "run_id": "20261208T061723Z-327823da",
+      "attempt": 1,
+      "record_sha256": "47d74259c58b709af6e806389669133e8f0b591475621525c5704c54b3a1133b",
+      "document": "hosts/codex/setup.md",
+      "document_sha256": "d59f39a6ea2bffa87965ddf6a33f45da1946e9aadfe042a6b0d651d76e5cec70",
+      "checks": [
+        "lint",
+        "diff"
+      ],
+      "result": "executed",
+      "meaning_risk_count": 0
+    },
+    {
+      "run_id": "20261208T062143Z-9aa1b840",
+      "attempt": 1,
+      "record_sha256": "be6e57f1ff0e99df9b4e58509d7bb739a30756ca324a57cdf97a7e776cdb4c29",
+      "document": "hosts/codex/setup.md",
+      "document_sha256": "51f9e19056064a51060196850c4394b8527a6d1f6094c7736717d6fdb41b16a0",
+      "checks": [
+        "lint",
+        "diff"
+      ],
+      "result": "executed",
+      "meaning_risk_count": 1
+    },
+    {
+      "run_id": "20261208T061724Z-27f32ff2",
+      "attempt": 1,
+      "record_sha256": "9999157cdfcae13eba6afc95efd2d992270b14122af22775b6b1a0ff55732bdf",
+      "document": "hosts/codex/MEASURED.md",
+      "document_sha256": "c983cfbd6da8b7ebc8dbd1a4cd9b9e1252b66ac40f3e4561d7a133cd20231af6",
+      "checks": [
+        "lint",
+        "diff"
+      ],
+      "result": "executed",
+      "meaning_risk_count": 0
+    },
+    {
+      "run_id": "20261208T061723Z-bc95395e",
+      "attempt": 1,
+      "record_sha256": "63de1b09bf921ee2c943ae92ecd96cfee910a6cc4cb5a414f9b656b388f085e8",
+      "document": "hosts/README.md",
+      "document_sha256": "211301717406d56fd38de7620f05a6356cc5fe87f06aad34d418895bdf9ee413",
+      "checks": [
+        "lint",
+        "diff"
+      ],
+      "result": "executed",
+      "meaning_risk_count": 0
+    }
+  ],
+  "retained_findings": {
+    "entry": "Repeated polite instruction endings retained; gate is the established framework term.",
+    "MEASURED": "Repeated past-tense endings describe completed runs. Historical Dec4 prose retained; enumeration comma separates the long topic.",
+    "hosts/README": "Existing non-Codex prose, emphasis, mandatory-column checkmarks and numbered instructions retained outside this host change."
+  },
+  "reviewed_meaning_risks": [
+    "entry-section: only section numbering/heading changed to restore required section 5; all non-heading, nonempty lines byte-identical.",
+    "setup-example: only placeholder workspace path renamed; caller must replace it with an initialized specification repository path."
+  ],
+  "limitations": "Execution and hash matching do not certify prose accuracy or readability. Historical run records below retain superseded file hashes; entry-section and setup-example are the final checks for those documents."
+}

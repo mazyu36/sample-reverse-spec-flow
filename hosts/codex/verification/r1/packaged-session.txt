@@ -1,0 +1,9 @@
+=== セッション終了チェック（GP-100。Tier 1・指示を待たず実行） ===
+✅ [PASS] G-SESSION-EXISTS: 引き継ぎファイル（session-context.md）が存在する
+✅ [PASS] G-SESSION-CLEAN: 未コミット変更なし（gate-results/metrics を除く）
+✅ [PASS] G-SESSION-INVESTIGATION: 進行中の scratchpad なし
+✅ [PASS] G-SESSION-NEXT: Next Actions が具体的（1 件）
+✅ [PASS] G-SESSION-FRESH: Last Checkpoint が更新されている（2026-12-08）
+
+--------------------------------------------------
+✅ セッション終了チェック 全通過（6e4bf1b Validate packaged Codex adapter runtime）

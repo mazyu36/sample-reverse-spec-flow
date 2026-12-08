@@ -1,0 +1,67 @@
+=== Phase 4 完了ゲート（完了/レディ宣言の前提） ===
+✅ [PASS] G-FRESH: specs/ に未決マーカー（UNKNOWN[blocking]・タグの無い／規約外の UNKNOWN・範囲に位置の無い partial・推測・裏取り予定等）が残っていない（partial 0 件は確認した範囲付きで残存。範囲外は利用時に要確認）
+✅ [PASS] G-DRAFT: coverage-status: draft の仕様ファイルが残っていない（母集団外の宣言 0 件・いずれも ADR 参照つき）
+✅ [PASS] G-LINK: 全 [[SPEC/CC/REF]] 参照と分析物 ID 参照が解決する（UNRESOLVED 0）
+✅ [PASS] G-SPECID: spec-id に重複がない
+✅ [PASS] G-COMMIT: 全 front-matter の source-commit が scope.md の断面（f250655efe3d）と一致
+✅ [PASS] G-SOURCE-INTACT: 解析対象は記録のまま（ファイル 3 件の中身が一致。kind=git）
+✅ [PASS] G-DENOM: コードグラフに「未着手」「分析中」ノードがゼロ（分母消化）。能力仕様は対象 0 件（artifact-key: capability-spec を持つ仕様が無いため割当は未検査）
+✅ [PASS] G-RECON: reconciliation が実データで埋まり、合計が一致
+✅ [PASS] G-TEMPLATE: 監査文書に未記入プレースホルダ・未チェック [ ] が残っていない
+⏭️  [SKIP] G-VIEW: 能力別分割なし（rebuild 実体 0 件）のため統合俯瞰ビュー検査をスキップ
+⏭️  [SKIP] G-TRACKER: roadmap は非該当と宣言済み（理由: ADR-1: one maintenance capability）
+⚠️  [WARN] G-SYMMETRY: 1 件だけのカテゴリあり（Phase 0 のカテゴリ方針 ADR と照合すること）
+            1 category: overview
+            1 category: module
+            1 category: index
+            1 category: data
+            1 category: behavior
+            1 category: api
+      → 要確認: module
+      data
+      behavior
+      api
+✅ [PASS] G-ARTIFACT: 本質層の成果物形態は対象外（REBUILD_LAYER=off。除外 5 件・他の雛形は 0 件）
+✅ [PASS] G-ENUM-SOURCE: 列挙の独立ソース表と実行記録が記入済み（分母が定義され実数で突合済み・粒度も処分済み）
+✅ [PASS] G-ENUM: 列挙完全性（§2c）が実数で突合済み
+✅ [PASS] G-PROVISIONAL: 暫定記述マーカー（PROVISIONAL）が残っていない
+✅ [PASS] G-HOLD-ADR: 対象外ノードが無い（分母を縮めていない）／状態語彙は全件正当
+✅ [PASS] G-REPAIR: 是正記録 12 件すべてに単位・再検証日・走査コマンド・逆方向確認あり（FB-8）
+✅ [PASS] G-FALSEPOS: 偽陽性を手で除外している記録がない（GP-6 ルール12）
+✅ [PASS] G-REGRESS: ゲート定義の変更に伴う FAIL→PASS の反転なし（判定履歴 282 件）
+✅ [PASS] G-REBUILD: 本質層の実体は対象外（REBUILD_LAYER=off）
+✅ [PASS] G-IDENT: 実装識別子 8 件（3 種別）すべてが仕様本文に実在（GP-20 ルール5）
+✅ [PASS] G-QUEUE: 引き継ぎキュー（3 種）が存在し、判断待ち・未検証が残っていない
+✅ [PASS] G-NO-DUP-STATE: session-context に進捗状態の複製がない（正本を参照している）
+✅ [PASS] G-SESSION-POINTER: Current Position のポインタが正本に解決する
+✅ [PASS] G-INDEP: 独立検証の記録欄と検証範囲が記入済み（内容の妥当性は SB-12 の段階的縮退で担保）
+✅ [PASS] G-INDEX: specs/index.md が存在し、全 spec-id が掲載されている
+✅ [PASS] G-READABLE: 可読性の床を満たす（検査 1 件。何のためにあるか・業務動線・利用者が書かれている）
+✅ [PASS] G-VERIFY-VOCAB: front-matter の verification: が語彙内（unverified / verified）
+✅ [PASS] G-SOURCEINDEX: 逆引き索引が最新（引用 81 / 索引化 2 ファイル）
+✅ [PASS] G-PARALLEL: 並列プロファイル記入済み: 並列 0 / 逐次 5（理由は語彙の中。品質適合。GP-15 ルール12）
+⚠️  [WARN] G-BLOCK-OUTSIDE: ブロック外の path:line 主張 71 件 / 7 仕様（Verify を受けていない。GP-22 冒頭により約 35% の誤りが残っている前提で扱う。**判定には影響させない**）
+        specs/api/counter.md: 29 件
+        specs/behavior/counter.md: 7 件
+        specs/cross-cutting.md: 3 件
+        specs/data/counter.md: 5 件
+        specs/modules/counter.md: 9 件
+        specs/overview.md: 17 件
+        specs/source-index.md: 1 件
+✅ [PASS] G-POPULATION: 母集団の宣言が必要な未検証ブロックが無い（全数主張なし、または全て検証済み）
+✅ [PASS] G-SCANCMD: 記録された走査コマンドに、構造的に再現しない形（ERE の中の \|）が無い
+⏭️  [SKIP] G-VERIFY-ORDER: 密度台帳が空（対象ブロックなし）
+✅ [PASS] G-DENSITY: 全実仕様（4 件）が必須節（required-sections）を満たす（密度の床）
+✅ [PASS] G-SYMMETRY-D: カテゴリ密度に極端な非対称なし
+⚠️  [WARN] G-LEDGER: 密度台帳が空なのに主張を持つ仕様が 5 件ある（purpose=maintenance のため警告のみ）
+        specs/api/counter.md: 密度台帳に 1 ブロックも登録が無い（主張を持つのに Verify の対象になっていない。GP-22。台帳の spec_file 列の表記も確認する）
+        specs/behavior/counter.md: 密度台帳に 1 ブロックも登録が無い（主張を持つのに Verify の対象になっていない。GP-22。台帳の spec_file 列の表記も確認する）
+        specs/data/counter.md: 密度台帳に 1 ブロックも登録が無い（主張を持つのに Verify の対象になっていない。GP-22。台帳の spec_file 列の表記も確認する）
+        specs/modules/counter.md: 密度台帳に 1 ブロックも登録が無い（主張を持つのに Verify の対象になっていない。GP-22。台帳の spec_file 列の表記も確認する）
+        specs/overview.md: 密度台帳に 1 ブロックも登録が無い（主張を持つのに Verify の対象になっていない。GP-22。台帳の spec_file 列の表記も確認する）
+✅ [PASS] G-VERIFIER: verifier 欄が語彙内（機械で確かめていない verified 0 件）
+⏭️  [SKIP] G-BLOCK-SIZE: 密度台帳が空（対象ブロックなし）
+✅ [PASS] G-WORKPLAN: work-plan が 3 部構成で存在し、分母一致と (C) の残量が記録済み（カナリア実測は対象外: REBUILD_LAYER=off / DENSITY_GATES=warn では深掘りの実測を求めない）
+
+--------------------------------------------------
+✅ 全ゲート通過（WARN 3）。結果を spec-extraction/03-audit/gate-results.md に記録した。

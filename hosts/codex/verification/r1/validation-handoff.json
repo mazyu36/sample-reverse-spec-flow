@@ -1,0 +1,304 @@
+{
+  "status": "Final Phase3 body frozen; final narrow external closure and Phase4 pending. Earlier reviews performed.",
+  "source_path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+  "source_commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+  "source_status": "",
+  "source_files": [
+    {
+      "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md",
+      "sha256": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002"
+    },
+    {
+      "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+      "sha256": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd"
+    },
+    {
+      "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py",
+      "sha256": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c"
+    }
+  ],
+  "files": [
+    {
+      "path": "specs/api/counter.md",
+      "sha256": "ee0ebc6f225a69f50361cf679941893d5ccd47545378bf4ae17d2c0b9f4549cf",
+      "body_units": 29
+    },
+    {
+      "path": "specs/behavior/counter.md",
+      "sha256": "ebcc12ac8dd55a187872732414d733771dde96f487225b327e24c5af5babd950",
+      "body_units": 13
+    },
+    {
+      "path": "specs/cross-cutting.md",
+      "sha256": "9a3393a08da25a24a21650c939783747332cdc261f9a248d61fb77266e35c3b4",
+      "body_units": 5
+    },
+    {
+      "path": "specs/data/counter.md",
+      "sha256": "04bc9362719dd51abd450dfadbaa94a60c88e7134f40570d295d4cb5c9498392",
+      "body_units": 5
+    },
+    {
+      "path": "specs/index.md",
+      "sha256": "eea45fd9ea4776f9ab7072eb83c7b0bc896df461df8fabe646b5d5029c64a96d",
+      "body_units": 6
+    },
+    {
+      "path": "specs/modules/counter.md",
+      "sha256": "62ab33f18017a5b991c8feca3a51573a0b135dad16596d4430c97876175e50f3",
+      "body_units": 9
+    },
+    {
+      "path": "specs/overview.md",
+      "sha256": "cf78374ba58eb341fca465ad0f993b10914dc6527e0c36a94b8cb5d7b7c8644f",
+      "body_units": 26
+    },
+    {
+      "path": "specs/source-index.md",
+      "sha256": "2d898b02d7a93fef829dca1f968dd4515ac2b1a9b3bda5d032247b7d288e4407",
+      "body_units": 21
+    }
+  ],
+  "coverage": {
+    "nodes": 8,
+    "node_ids": [
+      "NODE-MOD-01",
+      "NODE-EP-01",
+      "NODE-EP-02",
+      "NODE-EP-03",
+      "NODE-EP-04",
+      "NODE-EP-05",
+      "NODE-BND-01",
+      "NODE-BND-02"
+    ],
+    "edges": 15,
+    "graph_unchanged_this_round": true
+  },
+  "claims": {
+    "path": "validation-claims.json",
+    "sha256": "e45e26a249ed09b078f147205d8a29b335d1e603bbb11d96fd6440445f049f6f",
+    "count": 114,
+    "definition": "Conservative complete final-body line population; no semantic filtering or sampling.\nIncludes prose, table data (with owner/header context), diagram statements and generated index.\nExcludes only front matter, empty lines, headings, fences, comments, table headers/separators.\n",
+    "classification_counts": {
+      "source_factual": 70,
+      "source_and_operational_or_policy": 5,
+      "navigation_operational_policy": 39
+    }
+  },
+  "mapping": {
+    "path": "validation-review-manifest.json",
+    "sha256": "c59f56e0c47d3805e4702b807888d5c820c2c3968b460567c6469bdbccfd5987",
+    "original_units": 113,
+    "v2_units": 114
+  },
+  "reports": [
+    {
+      "path": "spec-extraction/worklog/evidence/final-repair/closure-api.json",
+      "sha256": "340aee6697d8515a6e113af7453359e61302eb26bf0a49091977bf307aa2e5fc",
+      "verdict": "REFUTED"
+    },
+    {
+      "path": "spec-extraction/worklog/evidence/final-repair/closure-consistency.json",
+      "sha256": "a8164957f2dd9ee7f2d3a284d03c8b28e8f5062d4d92d46c0c4e9fa7f31ff3ca",
+      "verdict": "REFUTED"
+    },
+    {
+      "path": "spec-extraction/worklog/evidence/final-repair/review-v2-claims.json",
+      "sha256": "2b92adc48d29856ede585173af7f6a8d0e45f21504af72d6b29cdae4a333caa5",
+      "verdict": "per-row"
+    }
+  ],
+  "checks": {
+    "path": "spec-extraction/worklog/evidence/final-checks.json",
+    "sha256": "e4c6a3197265c7f9c70358440328c54968e49474c26545ac743f4c7353d78f98",
+    "commands": [
+      {
+        "command": [
+          "python3",
+          "-B",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+          "-p",
+          "test_counter.py",
+          "-v"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "spec-extraction/worklog/evidence/probe.py",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "spec-extraction/worklog/evidence/repair_probe.py",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "spec-extraction/worklog/evidence/final_mixed_probe.py",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gate-snippets.sh",
+          "ep",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gate-snippets.sh",
+          "bnd",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gate-snippets.sh",
+          "mod",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gate-snippets.sh",
+          "list-ep",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "spec-extraction/01-code-graph/enumerate_ast.py",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "python3",
+          "-B",
+          "spec-extraction/01-code-graph/enumerate_text.py",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gates.sh",
+          "phase1"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gates.sh",
+          "phase2"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gates.sh",
+          "source-index"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gates.sh",
+          "phase3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gates.sh",
+          "source-index",
+          "--check"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gates.sh",
+          "phase3"
+        ],
+        "exit_code": 1
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gates.sh",
+          "phase3"
+        ],
+        "exit_code": 0
+      },
+      {
+        "command": [
+          "bash",
+          "spec-extraction/03-audit/gates.sh",
+          "source-index",
+          "--check"
+        ],
+        "exit_code": 0
+      }
+    ]
+  },
+  "protected_files": {
+    "spec-extraction/03-audit/gates.sh": "ADR-4 display-only exception; normalization equals historical hash",
+    "spec-extraction/pipeline-procedure.md": "unchanged",
+    "spec-extraction/00-ingestion/gate-config.env": "unchanged",
+    "specs/api/_template.md": "unchanged",
+    "specs/rebuild/_template.md": "unchanged",
+    "specs/data/_template.md": "unchanged",
+    "specs/behavior/_template.md": "unchanged",
+    "specs/modules/_template.md": "unchanged"
+  },
+  "core_exception": "ADR-4; generic-label-fix.json; only two human output strings; no parsing/count/conditions/verdict/purpose/density/template/pipeline changes",
+  "review_input_mismatch": "Two v2 jobs supplied 12 edges by driver, stale against existing 15; fresh closure counted 8 nodes/15 edges. Raw results preserved.",
+  "density_verify": "optional maintenance/warn; not performed, not promoted, not blocking",
+  "constraints": {
+    "provider_model_auth": "preserved; not accessed/changed",
+    "source_modified_or_copied": false,
+    "source_baseline_changed": false,
+    "source_index_hand_edited": false,
+    "push": false
+  },
+  "remaining": [
+    "Narrow fresh external closure of isolated predicates, mixed argparse ordering, output label, evidence classifications and all mappings against frozen hashes.",
+    "Phase4 reconciliation/audit/checklist and actual Phase4 gates. No completion/readiness declaration."
+  ],
+  "all_file_hashes": "validation-file-hashes.json (all workspace files except .git and this self-hashing inventory)"
+}

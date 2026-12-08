@@ -1,0 +1,2992 @@
+{
+  "schema_version": 1,
+  "status": "Phase4 completed for bounded standalone Counter maintenance trial",
+  "purpose": "maintenance",
+  "density_gates": "warn",
+  "rebuild_ready_claimed": false,
+  "source": {
+    "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+    "commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+    "status": "",
+    "byte_checks": [
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md",
+        "expected": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+        "actual": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+        "equal": true
+      },
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+        "expected": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+        "actual": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+        "equal": true
+      },
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py",
+        "expected": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+        "actual": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+        "equal": true
+      }
+    ],
+    "modified_copied_or_chmod": false,
+    "baseline_refreshed": false
+  },
+  "coverage": {
+    "production_lines": 28,
+    "definitions": [
+      {
+        "name": "Counter",
+        "line": 5,
+        "end": 16
+      },
+      {
+        "name": "main",
+        "line": 19,
+        "end": 24
+      },
+      {
+        "name": "__init__",
+        "line": 6,
+        "end": 7
+      },
+      {
+        "name": "add",
+        "line": 9,
+        "end": 13
+      },
+      {
+        "name": "value",
+        "line": 15,
+        "end": 16
+      }
+    ],
+    "calls": [
+      {
+        "expression": "argparse.ArgumentParser",
+        "line": 20
+      },
+      {
+        "expression": "parser.add_argument",
+        "line": 21
+      },
+      {
+        "expression": "parser.parse_args",
+        "line": 22
+      },
+      {
+        "expression": "Counter",
+        "line": 23
+      },
+      {
+        "expression": "print",
+        "line": 24
+      },
+      {
+        "expression": "main",
+        "line": 28
+      },
+      {
+        "expression": "json.dumps",
+        "line": 24
+      },
+      {
+        "expression": "ValueError",
+        "line": 11
+      },
+      {
+        "expression": "type",
+        "line": 10
+      },
+      {
+        "expression": "counter.add",
+        "line": 24
+      }
+    ],
+    "imports": 2,
+    "graph_nodes": 8,
+    "graph_edges": 15,
+    "graph_node_ids": [
+      "NODE-MOD-01",
+      "NODE-EP-01",
+      "NODE-EP-02",
+      "NODE-EP-03",
+      "NODE-EP-04",
+      "NODE-EP-05",
+      "NODE-BND-01",
+      "NODE-BND-02"
+    ],
+    "fan": {
+      "NODE-MOD-01": {
+        "in": 1,
+        "out": 2
+      },
+      "NODE-EP-01": {
+        "in": 5,
+        "out": 1
+      },
+      "NODE-EP-02": {
+        "in": 1,
+        "out": 1
+      },
+      "NODE-EP-03": {
+        "in": 2,
+        "out": 3
+      },
+      "NODE-EP-04": {
+        "in": 0,
+        "out": 1
+      },
+      "NODE-EP-05": {
+        "in": 3,
+        "out": 5
+      },
+      "NODE-BND-01": {
+        "in": 1,
+        "out": 2
+      },
+      "NODE-BND-02": {
+        "in": 2,
+        "out": 0
+      }
+    },
+    "analysis_ids_referenced": [
+      "API-01",
+      "API-02",
+      "API-03",
+      "API-04",
+      "API-05",
+      "ARCH-01",
+      "BHV-01",
+      "BHV-02",
+      "BHV-03",
+      "DATA-01",
+      "DATA-02",
+      "NFR-01",
+      "NFR-02",
+      "NFR-03",
+      "REQ-01",
+      "REQ-02",
+      "REQ-03",
+      "REQ-04"
+    ],
+    "analysis_id_count": 18,
+    "source_index_scanned_specs": 7,
+    "citation_counts": {
+      "overview.md": {
+        "counter.py": 18,
+        "test_counter.py": 1
+      },
+      "cross-cutting.md": {
+        "counter.py": 5,
+        "test_counter.py": 0
+      },
+      "index.md": {
+        "counter.py": 0,
+        "test_counter.py": 0
+      },
+      "api/counter.md": {
+        "counter.py": 30,
+        "test_counter.py": 1
+      },
+      "data/counter.md": {
+        "counter.py": 6,
+        "test_counter.py": 1
+      },
+      "behavior/counter.md": {
+        "counter.py": 7,
+        "test_counter.py": 1
+      },
+      "modules/counter.md": {
+        "counter.py": 10,
+        "test_counter.py": 1
+      }
+    },
+    "citations": 81,
+    "specification_path_line_references": 0,
+    "body_units": 114,
+    "body_source_statuses": {
+      "SUPPORTED": 77,
+      "NOT_SOURCE_FACT": 37
+    },
+    "body_record_navigation_statuses": {
+      "NOT_APPLICABLE": 66,
+      "PARTIAL": 10,
+      "SUPPORTED": 38
+    },
+    "fresh_tests": 3,
+    "fresh_cli_probes": 20,
+    "primary_command_completion_events": 15,
+    "primary_repair_check_records": 22,
+    "primary_final_check_records": 18,
+    "production_definitions": 5,
+    "application_boundary_aggregates": 2,
+    "indexed_source_files": 2,
+    "recognized_unresolved_code_citations": 0
+  },
+  "coverage_status": "reviewed",
+  "verification": "unverified",
+  "population": {
+    "unit": "complete body-line units, not atomic propositions",
+    "before_audit": {
+      "count": 114,
+      "claims": "spec-extraction/worklog/evidence/phase4/before-audit-validation-claims.json",
+      "handoff": "spec-extraction/worklog/evidence/phase4/before-audit-validation-handoff.json"
+    },
+    "after_audit": {
+      "count": 114,
+      "claims": "spec-extraction/worklog/evidence/phase4/current-claims.json",
+      "population": "spec-extraction/worklog/evidence/phase4/current-population.json"
+    },
+    "source_containing_units_unchanged": true,
+    "changed_body_ids": [
+      "CLAIM-0073",
+      "CLAIM-0093"
+    ],
+    "changes": "Two NOT_SOURCE_FACT operational/status units; frontmatter coverage draft to reviewed. Other mixed lines retain freeze-time historical execution language.",
+    "whole_prose_error_rate_precision_claimed": false,
+    "atomic_fact_precision_claimed": false,
+    "selection": "full census 114/114, no sample or extrapolation",
+    "per_category": {
+      "api": {
+        "units": 29,
+        "source": {
+          "SUPPORTED": 29
+        },
+        "record_navigation": {
+          "NOT_APPLICABLE": 28,
+          "PARTIAL": 1
+        }
+      },
+      "behavior": {
+        "units": 13,
+        "source": {
+          "SUPPORTED": 12,
+          "NOT_SOURCE_FACT": 1
+        },
+        "record_navigation": {
+          "NOT_APPLICABLE": 10,
+          "SUPPORTED": 2,
+          "PARTIAL": 1
+        }
+      },
+      "cross-cutting": {
+        "units": 5,
+        "source": {
+          "SUPPORTED": 3,
+          "NOT_SOURCE_FACT": 2
+        },
+        "record_navigation": {
+          "NOT_APPLICABLE": 3,
+          "SUPPORTED": 1,
+          "PARTIAL": 1
+        }
+      },
+      "data": {
+        "units": 5,
+        "source": {
+          "SUPPORTED": 5
+        },
+        "record_navigation": {
+          "NOT_APPLICABLE": 4,
+          "SUPPORTED": 1
+        }
+      },
+      "index": {
+        "units": 6,
+        "source": {
+          "NOT_SOURCE_FACT": 6
+        },
+        "record_navigation": {
+          "SUPPORTED": 6
+        }
+      },
+      "modules": {
+        "units": 9,
+        "source": {
+          "SUPPORTED": 8,
+          "NOT_SOURCE_FACT": 1
+        },
+        "record_navigation": {
+          "NOT_APPLICABLE": 7,
+          "SUPPORTED": 2
+        }
+      },
+      "overview": {
+        "units": 26,
+        "source": {
+          "SUPPORTED": 20,
+          "NOT_SOURCE_FACT": 6
+        },
+        "record_navigation": {
+          "NOT_APPLICABLE": 14,
+          "SUPPORTED": 8,
+          "PARTIAL": 4
+        }
+      },
+      "source-index": {
+        "units": 21,
+        "source": {
+          "NOT_SOURCE_FACT": 21
+        },
+        "record_navigation": {
+          "SUPPORTED": 18,
+          "PARTIAL": 3
+        }
+      }
+    }
+  },
+  "independent_reviews": [
+    {
+      "path": "spec-extraction/worklog/evidence/phase4/final-closure.json",
+      "sha256": "cbd2ed966693188ede8772454e17b79aa4c8780f66018b48fd67301c10258079",
+      "original_path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/final-closure/result.json",
+      "verdict": {
+        "api": {
+          "verdict": "UPHELD",
+          "findings": []
+        },
+        "consistency": {
+          "verdict": "UPHELD",
+          "findings": []
+        }
+      },
+      "scope": "current before-audit source-containing portions",
+      "limits": [
+        "Original-source-present mode. Verdicts mean no actual counterexample found in the current maintenance API contracts or cross-component predicates/mappings; they do not promote draft/verification status or complete Phase4.",
+        "All eight current non-template specification documents and the graph registry were read. AGENTS and template identities were inspected; unused template boilerplate is not counted as a Counter specification. The source was read first and independently enumerated.",
+        "Exactly 18 distinct analysis IDs were independently counted in current specification references. The unmounted producer analysis was not read; this does not independently attest every original analysis declaration or its full text.",
+        "Phase0 scope.md, references.md, decision ADRs, traceability register, density ledger and audit records are not mounted in the permitted artifact set. Their historical existence is not disproved by this isolation. Relevant body claims are partial where current authoritative navigation or primary execution support is unavailable.",
+        "Only mounted actual command-completion records and test/probe outputs were used for historical execution support. Embedded producer assertions or write commands do not by themselves prove that an independent review occurred. No other QA/review result or producer reasoning file was opened.",
+        "Primary final-checks contains a Phase3 exit-1 incomplete work-plan check at array index 15, followed by successful Phase3 and source-index checks at indices 16 and 17. This is not an unperformed density Verify assertion or a Phase4 completion.",
+        "Historical source-only review statuses were neither overwritten nor converted into runtime confirmation. This file contains new independent assessments with separate source and record/navigation fields.",
+        "The source-index metric counts recognized path:line occurrences, not SPEC-ID links. Its zero unresolved count is limited to recognized code citations and does not certify all evidence/navigation dependencies.",
+        "Fresh runtime results apply to the current python3 execution. Default argparse mixed ordering was tested; isolated examples were not interpreted as universal help/error precedence rules. OS/client settings and authentication were not inspected.",
+        "No source/spec/registry writes, external agents, web access, production modifications, or audit-gate invocations were performed. Fresh checks and this report were written only under /run/reverse-spec-output."
+      ]
+    },
+    {
+      "path": "spec-extraction/worklog/evidence/phase4/review-v2-data.json",
+      "sha256": "1a755b8428e34ecd553921eca783a4e03ed9037a210c3f2a2b082358f3ed13b1",
+      "original_path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/review-v2-data/result.json",
+      "verdict": "UPHELD",
+      "scope": "earlier v2 detailed scope/hashes; data/ownership/artifact semantics unchanged; final current source census supplements",
+      "limits": [
+        "UPHELD means no known counterexample to data and ownership maintenance completeness in the inspected production scope; it is not general verification or rebuild-readiness approval.",
+        "Source-present static review: counter.py, test_counter.py, and README.md were read before generated specification or graph contents. Source was neither modified nor copied. Behavioral examples in this review are source-derived, not executed observations; no tests, builds, or runtime probes were run.",
+        "The source_commit field identifies the user-supplied source baseline. Git metadata was not inspected to independently authenticate that commit or working-tree identity.",
+        "Only the authorized source evidence, specs, and graph area were inspected. Producer worklogs, analysis ledgers, gate results, referenced decisions, runtime settings/authentication, and OS baseline were not inspected; producer execution claims and density verification therefore remain unverified. No full-density or rebuild criterion was imposed.",
+        "External reassignment, deletion, aliasing, and reinitialization were considered using ordinary Python attribute semantics. Arbitrary monkeypatches, custom receiver implementations, concurrent interleavings, and interpreter/resource failures were not exhaustively enumerated. The specs already condition their integer invariant on ordinary initialized method-only usage (specs/data/counter.md:27) and acknowledge unguarded direct writes (specs/api/counter.md:36).",
+        "Graph counts and analysis-ID references were treated as navigation claims, not proof of coverage. Referenced analysis definitions outside the authorized graph/spec artifacts were not inspected. Draft/unverified labels and unavailable execution evidence are limitations, not source contradictions."
+      ]
+    },
+    {
+      "path": "spec-extraction/worklog/evidence/phase4/review-v2-artifacts.json",
+      "sha256": "d48669b3652b097511c55110dfba06be8e6a3980eaa2671921cf638487e2cba6",
+      "original_path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/review-v2-artifacts/result.json",
+      "verdict": "UPHELD",
+      "scope": "earlier v2 detailed scope/hashes; data/ownership/artifact semantics unchanged; final current source census supplements",
+      "limits": [
+        "UPHELD means no known counterexample for artifact applicability and delivered maintenance coverage in the inspected scope; it does not certify general completeness, correctness, rebuild readiness or execution results.",
+        "Evidence paths are relative to /tmp/reverse-spec-codex-validation-oj4cn2uq. Source enumeration was completed from counter.py, test_counter.py and README.md before reading specs or graph.",
+        "Applicability ADR bodies could not be compared: specs/overview.md:19-28 and :73 cite ADR-1, and :65 cites ADR-3, while specs/AGENTS.md:58 locates decisions at spec-extraction/docs/decisions/decisions.md, outside the authorized specs and 01-code-graph read locations. Only visible ADR references and their stated scope rationales were assessed; formal ADR artifact-key dispositions remain unverified.",
+        "Static inspection only: no builds, tests, CLI probes or producer evidence records were executed/read. Producer execution claims at specs/api/counter.md:79 and analogous Verification sections were not independently validated. Runtime settings/auth, OS baseline, producer analysis/worklogs and web were not inspected.",
+        "Count cross-check: code-graph.md:8-23 contains 8 registered nodes and :32-46 contains 15 edges; authored specs expose 18 distinct analysis-ID references, not independently inspected analysis definitions. specs/index.md:5-10 lists 5 authored specs and generated source-index; index.md itself is the second navigation document, with cross-cutting.md separate. Templates were not counted as authored specifications.",
+        "The supplied source commit is the review identifier; repository HEAD/commit contents were not independently checked. The five authored specifications explicitly remain draft/unverified (for example specs/overview.md:3-7 and :77); optional density verification and unavailable audit ledgers were not treated as required artifacts or proof of completeness."
+      ]
+    },
+    {
+      "path": "spec-extraction/worklog/evidence/phase4/review-v2-density.json",
+      "sha256": "33dd5b856e6a8c0c9cc88c6c40dec3dbed53dd6ed6891662b786a06b8f637ac2",
+      "original_path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/review-v2-density/result.json",
+      "verdict": "UPHELD",
+      "scope": "earlier v2 detailed scope/hashes; data/ownership/artifact semantics unchanged; final current source census supplements",
+      "limits": [
+        "Source-first static review: counter.py, test_counter.py and README.md were read before any generated specification or graph content. No application or test execution was performed; producer execution claims were not adopted.",
+        "UPHELD is limited to maintenance behavioral depth: no known source contradiction or material missing branch was found. Exact-int rejection, bool/subclass rejection and zero are explicit in /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:37 and :57; mutation/error order in /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:24 and :36; externally mutable state, reinitialization and instance lifetime in /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:27; CLI parsing, help, errors and JSON in /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:39, :51, :58, :59 and :60. The exact predicate and no-coercion contract adequately capture short-circuit rejection at this maintenance scope without requiring separate implementation-level prose.",
+        "Graph registry contains eight node rows at /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:8, :13, :14, :15, :16, :17, :22 and :23, and fifteen edge rows at lines 32-46. The five authored specification documents reference eighteen distinct analysis IDs (ARCH-01; REQ-01 through REQ-04; API-01 through API-05; BHV-01 through BHV-03; DATA-01 through DATA-02; NFR-01 through NFR-03). These counts do not establish behavioral completeness or validate the unmounted analysis definitions.",
+        "Review read the five authored specs, cross-cutting.md, index.md, source-index.md, specs/AGENTS.md and code-graph.md. Directory filenames were listed for discovery; graph helper scripts, enumeration reports, roadmap/work-plan content, templates and other artifacts were not read. Producer analysis, worklogs, density ledger, anomaly register and gate results were outside the authorized evidence scope and were not inspected. No runtime client settings/auth, OS baseline or web resources were inspected.",
+        "The provided commit identifier is recorded as supplied; repository commit identity was not independently verified. Static reasoning uses the standard Python/argparse/json semantics selected by the source; runtime-version-dependent limits, exact diagnostic wording and producer probe outcomes were not independently measured.",
+        "Draft/unverified status and absent dedicated Density Verify are not themselves counterexamples under the requested maintenance scope. This verdict neither promotes the documents to verified nor claims rebuild/full-density readiness; the draft caveat remains explicit at /tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:77."
+      ]
+    }
+  ],
+  "raw_final_unit_statuses": [
+    {
+      "id": "CLAIM-0001",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The class methods and main expose instance state and a CLI result.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0002",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Python construction invokes the declared initializer.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:21",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-7"
+      ]
+    },
+    {
+      "id": "CLAIM-0003",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The initializer assigns the receiver attribute.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:23",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-7"
+      ]
+    },
+    {
+      "id": "CLAIM-0004",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The annotation, exact-type guard, increment and return are present.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:25",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9-13"
+      ]
+    },
+    {
+      "id": "CLAIM-0005",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "value returns the attribute without an assignment.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:27",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0006",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "parse_args uses process arguments; the direct-execution guard calls main.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:29",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0007",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Only self is declared; assignment creates or resets _value.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:35",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-7"
+      ]
+    },
+    {
+      "id": "CLAIM-0008",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "add operates on its receiver and does not protect the attribute against external reassignment.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:36",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9-13"
+      ]
+    },
+    {
+      "id": "CLAIM-0009",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The exact type test rejects bools and int subclasses; zero passes and there is no coercion.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:37",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9-13"
+      ]
+    },
+    {
+      "id": "CLAIM-0010",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The method reads self._value.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:38",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0011",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The required positional argument uses type=int before add is evaluated.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:39",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:21-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0012",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Default argparse handles help; the claim expressly limits the deterministic help outcome to isolated invocations.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:40",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:20-23",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0013",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Construction initializes integer zero.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:46",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-7"
+      ]
+    },
+    {
+      "id": "CLAIM-0014",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The initializer has no explicit return and normally returns None.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:47",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-7"
+      ]
+    },
+    {
+      "id": "CLAIM-0015",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "For ordinary initialized state, integer addition returns the updated integer.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:48",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:12-13"
+      ]
+    },
+    {
+      "id": "CLAIM-0016",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The return reads the current attribute; an int annotation does not enforce the state type.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:49",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0017",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "main prints and falls through with None; independently probed.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:50",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23-24",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0018",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The successful result is serialized in the value field, then print supplies a newline.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:51",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0019",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Invalid delta raises the stated ValueError before touching state, including both bool values and subclasses.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:57",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10-12"
+      ]
+    },
+    {
+      "id": "CLAIM-0020",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Each listed isolated invocation produces argparse error exit 2 and no JSON. The mixed-input qualification is correct.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:58",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:20-22",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0021",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "-1 parses successfully, then raises in add before serialization; fresh execution gives exit 1, traceback stderr and empty stdout.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:59",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10-11",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23-24",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0022",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Both isolated help spellings produce stdout help and exit 0 without counter JSON.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:60",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:20-22",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0023",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Fresh sequence returns 2, 5, 5, 5; True raises while retaining 5.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:64",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-16",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0024",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Fresh CLI runs print the stated JSON with newline; separate invocations restart at zero.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:66",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23-28",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0025",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Initialization assigns zero and contains no application authorization check.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:72",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-7"
+      ]
+    },
+    {
+      "id": "CLAIM-0026",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The exact-int/nonnegative guard precedes the sole increment; no authorization check is coded.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:73",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9-13"
+      ]
+    },
+    {
+      "id": "CLAIM-0027",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "value directly reads state without validation or authorization logic.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:74",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0028",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Construction follows parse_args; add precedes dumps and print; parser terminal paths stop earlier.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:75",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0029",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "Source and fixture test contents support the contracts. Actual command events and mounted test/probe outputs substantiate execution, including mixed inputs. Earlier independent review execution itself is not in these primary records; pending closure is consistent with the frozen registry.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:79",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-24",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:6-20",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/unit-tests.txt:1-8",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/probes.json",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/2",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/0",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:16-27",
+        "/run/reverse-spec-output/fresh-checks.json",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/13",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/3"
+      ]
+    },
+    {
+      "id": "CLAIM-0030",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Instance accumulation and a fresh CLI increment are both implemented.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0031",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Import defines the class/function without entering the __main__ guard body.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:20",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0032",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The guard and raise precede mutation for ordinary initialized state.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:24",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0033",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "This is Mermaid orientation syntax, present in the current artifact; it makes no program claim.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:27"
+      ]
+    },
+    {
+      "id": "CLAIM-0034",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The depicted caller sequence starts with initialized zero and calls add.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-12"
+      ]
+    },
+    {
+      "id": "CLAIM-0035",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The successful branch exactly matches the guard complement, increment and return.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:29",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10-13"
+      ]
+    },
+    {
+      "id": "CLAIM-0036",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The other branch raises before mutation.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:30",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10-12"
+      ]
+    },
+    {
+      "id": "CLAIM-0037",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The edge explicitly requires a subsequent caller invocation of value; it invents no internal call.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:31",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0038",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The edge explicitly requires the caller to catch ValueError and then read; no internal recovery is asserted.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:32",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0039",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The diagram projects the identified initialization, validation, mutation and read behavior; all listed analysis IDs occur in the current specification population.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:34",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0040",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Both evaluation order and scoped parser outcomes match source and fresh mixed probes: True --help errors, whereas --help True and 1 2 --help display help.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:36",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:20-24",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0041",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The receiver retains successful accumulation; rejected delta does not mutate. main creates local fresh state and does not persist it; the described domain/parser failures precede success JSON.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:40",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0042",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "Branch order and fixture contents are source-supported. Primary probes/tests support the stated runs and resets. Historical independent review execution is not independently recorded in the supplied command population; frozen pending status is retained.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:44",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:9-20",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/unit-tests.txt:1-8",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/probes.json",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/2",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/0",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:16-27",
+        "/run/reverse-spec-output/fresh-checks.json",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/13",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/3"
+      ]
+    },
+    {
+      "id": "CLAIM-0043",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Input conversion is at the parser boundary; the domain guard precedes mutation.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/cross-cutting.md:7",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10-12",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:21-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0044",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Instance assignments and fresh construction in main establish the stated lifetime.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/cross-cutting.md:8",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23"
+      ]
+    },
+    {
+      "id": "CLAIM-0045",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "There is no try/except in main; add evaluates before JSON printing.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/cross-cutting.md:9",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0046",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The current work plan assigns all eight nodes to WP-01 and expressly identifies one capability; cross-capability ownership is inapplicable for that population.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/cross-cutting.md:12",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60"
+      ]
+    },
+    {
+      "id": "CLAIM-0047",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "Pending final closure is consistent with the frozen work plan. The referenced traceability section and primary executions of earlier independent reviews are not mounted, so those portions cannot be confirmed.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/cross-cutting.md:15",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60"
+      ]
+    },
+    {
+      "id": "CLAIM-0048",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "All 28 production lines were inspected: state is an instance attribute and no database or file persistence operation occurs.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0049",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Ordinary method use maintains integer state; direct reassignment is unguarded, initialization supplies zero, and there is no relational schema or application maximum.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:22",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0050",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "main builds a transient value dictionary from the successful integer result and serializes it; no separate default or persistence schema exists.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:23",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0051",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Initialization and the delta guard preserve the qualified invariant. Reassignment, repeated initialization and fresh instances behave as described.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:27",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23",
+        "/run/reverse-spec-output/fresh-checks.json"
+      ]
+    },
+    {
+      "id": "CLAIM-0052",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Source/fixture contents support the invariant checks. Mounted primary unittest and probe results establish passes, zero handling and fresh state; the frozen work plan keeps independent recheck pending.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:31",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:7-16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:6-20",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/unit-tests.txt:1-8",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/probes.json",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/2",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/0",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:16-27"
+      ]
+    },
+    {
+      "id": "CLAIM-0053",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The indexed SPEC-ID matches the target file front matter, and that current file exists.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0054",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The indexed SPEC-ID matches the target file front matter, and that current file exists.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:6",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0055",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The indexed SPEC-ID matches the target file front matter, and that current file exists.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:7",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0056",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The indexed SPEC-ID matches the target file front matter, and that current file exists.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:8",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0057",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The indexed SPEC-ID matches the target file front matter, and that current file exists.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:9",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0058",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The indexed SPEC-ID matches the target file front matter, and that current file exists.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0059",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "main parses before creating the instance used for its result.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:19",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0060",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The initializer assigns integer zero.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:25",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-7"
+      ]
+    },
+    {
+      "id": "CLAIM-0061",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The exact acceptance predicate, zero case, update and return match source under the stated ordinary-state context.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:26",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9-13"
+      ]
+    },
+    {
+      "id": "CLAIM-0062",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The guard short-circuits non-int inputs and raises the exact message before mutation.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:27",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10-12"
+      ]
+    },
+    {
+      "id": "CLAIM-0063",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The return expression directly reads _value.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0064",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The successful parse precedes construction; the nested call evaluates add before serialization and print.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:29",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0065",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Both SPEC-ID targets resolve through index.md to current documents containing the promised flows and contracts.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:33",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0066",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Imports and calls establish argparse input, JSON serialization, stdout print and the guard call.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:37",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-2",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0067",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The fixture defines the stated three tests. Actual command completion plus primary output supports their passes and the additional zero/bool probes; the frozen work plan leaves independent verification pending.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:41",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:6-20",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/unit-tests.txt:1-8",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/probes.json",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/2",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/0",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:16-27"
+      ]
+    },
+    {
+      "id": "CLAIM-0068",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The inspected module implements both library and CLI surfaces.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0069",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The named original source path exists and contains the inspected production implementation.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0070",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Imports are argparse and json; annotations and fresh python3 execution support the Python 3 description.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:18",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-2"
+      ]
+    },
+    {
+      "id": "CLAIM-0071",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Maintenance purpose is supplied by the user and repeated in the current work plan; the overview identifies developers as its intended readers.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:19",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60"
+      ]
+    },
+    {
+      "id": "CLAIM-0072",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "This is document metadata, matching the overview update date and dated primary command records, not a fact derived from production code.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:20"
+      ]
+    },
+    {
+      "id": "CLAIM-0073",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "Current front matter is draft/unverified and the work plan leaves final closure pending. Historical review execution is only reported in artifacts; its actual primary execution records are not supplied.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:24",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60"
+      ]
+    },
+    {
+      "id": "CLAIM-0074",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "All named production surfaces exist and the fixture README describes tests as evidence. Scope/reference/ADR authority files are not mounted, so REF-1 inventory and allocation-policy details cannot be independently established from current authoritative artifacts.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md:3-5"
+      ]
+    },
+    {
+      "id": "CLAIM-0075",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "add treats delta as the increment and value reads the accumulator.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:32",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0076",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The diagram is explicitly a success-path projection, and main uses Counter.add.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:36",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0077",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "This is Mermaid orientation syntax in the current artifact, not a program assertion.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:39"
+      ]
+    },
+    {
+      "id": "CLAIM-0078",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "main obtains process arguments through parse_args.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:40",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19-22"
+      ]
+    },
+    {
+      "id": "CLAIM-0079",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "After successful parsing, main constructs Counter and calls add; this is within the explicit success-path projection.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:41",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0080",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Only successful add and serialization reach the depicted JSON output.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:42",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0081",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The current diagram references the appropriate parser/output/main/add analysis IDs; source contains the projected path.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:44",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19-28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0082",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Both SPEC-ID links resolve to the current contract/state documents; argparse and json are imported and used.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:48",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-2",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:20-24",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0083",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The exact-int restriction and parser conversion match source; the state assumption expressly excludes tampering.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:52",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-22"
+      ]
+    },
+    {
+      "id": "CLAIM-0084",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The implementation contains increment/read operations but no application maximum or quantitative SLA.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:58",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9-16"
+      ]
+    },
+    {
+      "id": "CLAIM-0085",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "Domain rejection precedes mutation; the complete production file contains no recovery handler or persistence.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:59",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0086",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The complete application source has no explicit authentication/authorization check. No OS/client/auth settings were inspected.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:60",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0087",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The one production module and three fixture tests contain initialization, accumulation and rejection-with-retained-state cases.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:61",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:6-20"
+      ]
+    },
+    {
+      "id": "CLAIM-0088",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "add/value return state, whereas initializer/main fall through to None; main prints the JSON value field.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:62",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0089",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "NOT_APPLICABLE",
+      "reason": "The parser supplies default help and error behavior; the successful counter result is JSON. This row is read with the API distinction between help stdout and success JSON.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:63",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:20-24"
+      ]
+    },
+    {
+      "id": "CLAIM-0090",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "The source contains no runtime SLA, and the claim does not infer absence of external policy. UNKNOWN[deferred] is present, but the cited ADR-3 policy authority is not mounted.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:65",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-28"
+      ]
+    },
+    {
+      "id": "CLAIM-0091",
+      "source_factual_status": "SUPPORTED",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The current linked behavior and API documents contain the described usage, CLI, help and error views.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:69",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-28",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5-10"
+      ]
+    },
+    {
+      "id": "CLAIM-0092",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The registry/work plan has one capability and the overview provides its diagram; the claim is supported for this declared maintenance population.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:73",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60"
+      ]
+    },
+    {
+      "id": "CLAIM-0093",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "The current drafts, full definition mappings and pending Phase4 work are visible. Primary records show generation checks and empty density-ledger checks, not an independent density Verify. Historical review contents, complete README omission history, policy inventory, and the absolute no-manual-edit history cannot all be established from the permitted mounted evidence. This is a freeze-time handoff statement, not a claim Phase4 or density Verify was completed.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:77",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/17"
+      ]
+    },
+    {
+      "id": "CLAIM-0094",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Current index rows map source files to citing specification files, supporting its stated navigation purpose within its documented code-citation scope.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:11"
+      ]
+    },
+    {
+      "id": "CLAIM-0095",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "The current source-to-spec table and spec-to-source citations provide the described reverse navigation; the complete GP-4 policy text is not mounted.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:12"
+      ]
+    },
+    {
+      "id": "CLAIM-0096",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Independent recount of body path:line citations reproduces the index, including test_counter.py, which is absent from the specs source-paths declarations. This supports body-citation authority.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:14"
+      ]
+    },
+    {
+      "id": "CLAIM-0097",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "Citations support the inspected program assertions, but this sentence cannot establish full-text evidentiary certainty for operational/policy claims. Current index omits those evidence types, as overview.md:77 acknowledges; the SB-1 authority itself is not mounted.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:15"
+      ]
+    },
+    {
+      "id": "CLAIM-0098",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Excluding the generated source index, AGENTS and unused templates leaves seven scanned specification files, including index.md.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:21",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0099",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Independent body-citation count is 81: 76 counter.py references plus five test_counter.py references.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:22",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0100",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Recognized citations resolve to exactly counter.py and test_counter.py.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:23",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0101",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Independent count of specification-to-specification path:line references is zero. SPEC-ID links are expressly excluded and were not counted as such references.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:24",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0102",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "All 81 recognized code references resolve to existing files and valid line ranges. Zero unresolved does not assert that every policy/evidence dependency is indexed.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:25",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0103",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The six source-citing specifications belong to the source root and contribute 81 citations; index.md contributes zero.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:31",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0104",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "For the two files actually indexed, counter.py has 76 citations across six specs and test_counter.py has five across five specs. This supports the current ranking, not a general equivalence between citation frequency and distinct affected documents.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:35",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0105",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Independent per-document counter.py counts are 30, 7, 5, 6, 10 and 18, totaling 76 across six specs.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:39",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0106",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Independent test_counter.py count is one in each of the API, behavior, data, module and overview documents: five citations across five specs.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:40",
+        "/run/reverse-spec-output/fresh-checks.json#/counts"
+      ]
+    },
+    {
+      "id": "CLAIM-0107",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "All five registered entry IDs occur explicitly in the API specification; the index lists those five mappings.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:44",
+        "/run/reverse-spec-output/fresh-checks.json#/counts",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+      ]
+    },
+    {
+      "id": "CLAIM-0108",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "PARTIAL",
+      "reason": "Current explicit IDs do produce the listed mappings. The parser implementation is not mounted, so the stated shorthand-range extraction behavior cannot be independently verified.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:45",
+        "/run/reverse-spec-output/fresh-checks.json#/counts",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+      ]
+    },
+    {
+      "id": "CLAIM-0109",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "The current entry table evidences ID presence, not semantic completeness; independent semantic checks were performed separately.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:46",
+        "/run/reverse-spec-output/fresh-checks.json#/counts",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+      ]
+    },
+    {
+      "id": "CLAIM-0110",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Registry NODE-EP-01 names Counter, and the API heading explicitly uses that ID.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:50",
+        "/run/reverse-spec-output/fresh-checks.json#/counts",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+      ]
+    },
+    {
+      "id": "CLAIM-0111",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Registry NODE-EP-02 names Counter.__init__, and the API heading explicitly uses that ID.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:51",
+        "/run/reverse-spec-output/fresh-checks.json#/counts",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+      ]
+    },
+    {
+      "id": "CLAIM-0112",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Registry NODE-EP-03 names Counter.add, and the API heading explicitly uses that ID.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:52",
+        "/run/reverse-spec-output/fresh-checks.json#/counts",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+      ]
+    },
+    {
+      "id": "CLAIM-0113",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Registry NODE-EP-04 names Counter.value, and the API heading explicitly uses that ID.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:53",
+        "/run/reverse-spec-output/fresh-checks.json#/counts",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+      ]
+    },
+    {
+      "id": "CLAIM-0114",
+      "source_factual_status": "NOT_SOURCE_FACT",
+      "record_or_navigation_status": "SUPPORTED",
+      "reason": "Registry NODE-EP-05 names main, and the API heading explicitly uses that ID.",
+      "evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:54",
+        "/run/reverse-spec-output/fresh-checks.json#/counts",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+      ]
+    }
+  ],
+  "record_validation": {
+    "raw_statuses_unchanged": true,
+    "raw_partial_count": 10,
+    "supplement_path": "spec-extraction/worklog/evidence/phase4-record-validation.json",
+    "supplement_sha256": "bc1724e8577f55bd0838f5dc6dc93d92f9cd90531f020f94303b139ce951a377",
+    "primary_counts": {
+      "command_completion_events": 15,
+      "run_attestations": 19,
+      "repair_check_records": 22,
+      "final_check_records": 18
+    },
+    "supplemental_units": [
+      {
+        "id": "CLAIM-0029",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0029",
+          "source_factual_status": "SUPPORTED",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "Source and fixture test contents support the contracts. Actual command events and mounted test/probe outputs substantiate execution, including mixed inputs. Earlier independent review execution itself is not in these primary records; pending closure is consistent with the frozen registry.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:79",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-24",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:6-20",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/unit-tests.txt:1-8",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/probes.json",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/1",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/2",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/10",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/0",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/1",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:16-27",
+            "/run/reverse-spec-output/fresh-checks.json",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/13",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/3"
+          ]
+        },
+        "supplemental_record_status": "SUPPORTED_AS_HISTORICAL_RECORD",
+        "supplemental_conclusion": "Primary completed command and test/probe outputs support recorded execution; separate run attestations support that earlier v2 and closure reviews ran. Pending closure is interpreted at Phase3 freeze time, not present time.",
+        "evidence": [
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/1",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/2",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/10",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/13",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/0",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/1",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/3",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/9",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/18",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/12",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/4"
+        ],
+        "limitations": [
+          "Attestation establishes execution, not correctness or complete review contents; no source status changed."
+        ]
+      },
+      {
+        "id": "CLAIM-0042",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0042",
+          "source_factual_status": "SUPPORTED",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "Branch order and fixture contents are source-supported. Primary probes/tests support the stated runs and resets. Historical independent review execution is not independently recorded in the supplied command population; frozen pending status is retained.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:44",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6-28",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:9-20",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/unit-tests.txt:1-8",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/probes.json",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/1",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/2",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/10",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/0",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/1",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:16-27",
+            "/run/reverse-spec-output/fresh-checks.json",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/actual-cli-commands.json#/13",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/3"
+          ]
+        },
+        "supplemental_record_status": "SUPPORTED_AS_HISTORICAL_RECORD",
+        "supplemental_conclusion": "Primary fixture/probe records support recorded transition and repeated invocation observations; earlier closure execution has primary attestations. Pending text describes freeze time.",
+        "evidence": [
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/unit-tests.txt:1-8",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/probes.json#/cli",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/probes.json#/library",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/3",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/9",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/18",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/12",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/4"
+        ],
+        "limitations": [
+          "Recorded runtime results apply only to recorded runs; independent source claims are not reassessed here."
+        ]
+      },
+      {
+        "id": "CLAIM-0047",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0047",
+          "source_factual_status": "NOT_SOURCE_FACT",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "Pending final closure is consistent with the frozen work plan. The referenced traceability section and primary executions of earlier independent reviews are not mounted, so those portions cannot be confirmed.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/cross-cutting.md:15",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60"
+          ]
+        },
+        "supplemental_record_status": "SUPPORTED_AS_HISTORICAL_RECORD",
+        "supplemental_conclusion": "UNKNOWN register exists at traceability section 3; earlier review execution is attested. Closure pending text remains freeze-time history.",
+        "evidence": [
+          "spec-extraction/03-audit/traceability.md:64",
+          "spec-extraction/03-audit/traceability.md:68",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/9",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/18",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/12",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/4"
+        ],
+        "limitations": [
+          "Current completion must be tracked in Phase4 records rather than silently rewriting historical verdicts."
+        ]
+      },
+      {
+        "id": "CLAIM-0073",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0073",
+          "source_factual_status": "NOT_SOURCE_FACT",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "Current front matter is draft/unverified and the work plan leaves final closure pending. Historical review execution is only reported in artifacts; its actual primary execution records are not supplied.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:24",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60"
+          ]
+        },
+        "supplemental_record_status": "SUPPORTED_AS_HISTORICAL_RECORD",
+        "supplemental_conclusion": "Draft front matter and ADR-1 establish declared maintenance handoff; attestations establish earlier reviews occurred. Pending declaration is freeze-time.",
+        "evidence": [
+          "specs/overview.md:1",
+          "spec-extraction/docs/decisions/decisions.md:3",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/9",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/18",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/12",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/4"
+        ],
+        "limitations": [
+          "ADR records extraction decisions; it is not independent evidence of source semantics."
+        ]
+      },
+      {
+        "id": "CLAIM-0074",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0074",
+          "source_factual_status": "SUPPORTED",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "All named production surfaces exist and the fixture README describes tests as evidence. Scope/reference/ADR authority files are not mounted, so REF-1 inventory and allocation-policy details cannot be independently established from current authoritative artifacts.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:28",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-28",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md:3-5"
+          ]
+        },
+        "supplemental_record_status": "SUPPORTED_WITH_LIMIT",
+        "supplemental_conclusion": "Scope, ADR-1/3 and REF-1 inventory are now readable and substantiate production/evidence selection and extraction scope. ADR-1 assigns rebuild responsibility but does not explicitly assign estimates to a named rebuild team.",
+        "evidence": [
+          "spec-extraction/00-ingestion/scope.md:26",
+          "spec-extraction/00-ingestion/references.md:28",
+          "spec-extraction/docs/decisions/decisions.md:9",
+          "spec-extraction/docs/decisions/decisions.md:30"
+        ],
+        "limitations": [
+          "Rebuild-team allocation/estimates are prospective responsibility framing, not observed source or staffing facts."
+        ]
+      },
+      {
+        "id": "CLAIM-0090",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0090",
+          "source_factual_status": "SUPPORTED",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "The source contains no runtime SLA, and the claim does not infer absence of external policy. UNKNOWN[deferred] is present, but the cited ADR-3 policy authority is not mounted.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:65",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1-28"
+          ]
+        },
+        "supplemental_record_status": "SUPPORTED_AS_POLICY_RECORD",
+        "supplemental_conclusion": "ADR-3 and traceability section 3 explicitly preserve deferred stakeholder policy and withdraw fixture-wide policy absence. No external policy absence is inferred.",
+        "evidence": [
+          "spec-extraction/docs/decisions/decisions.md:32",
+          "spec-extraction/03-audit/traceability.md:68",
+          "spec-extraction/00-ingestion/references.md:41"
+        ],
+        "limitations": [
+          "External stakeholder policy itself is unavailable; deferred status is preserved. Source factual portion remains raw verdict only."
+        ]
+      },
+      {
+        "id": "CLAIM-0093",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0093",
+          "source_factual_status": "NOT_SOURCE_FACT",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "The current drafts, full definition mappings and pending Phase4 work are visible. Primary records show generation checks and empty density-ledger checks, not an independent density Verify. Historical review contents, complete README omission history, policy inventory, and the absolute no-manual-edit history cannot all be established from the permitted mounted evidence. This is a freeze-time handoff statement, not a claim Phase4 or density Verify was completed.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:77",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/work-plan.md:7-60",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/16",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/17"
+          ]
+        },
+        "supplemental_record_status": "PARTIAL_WITH_ADDITIONAL_SUPPORT",
+        "supplemental_conclusion": "Scope/ADR/REF history and command completion records support handoff, normal regeneration and recorded limitation. Current ledger has no data blocks. Earlier review executions are attested. Absolute no-manual-edit history and complete review contents cannot be established by command subset or attestations.",
+        "evidence": [
+          "spec-extraction/docs/decisions/decisions.md:25",
+          "spec-extraction/docs/decisions/decisions.md:32",
+          "spec-extraction/docs/decisions/decisions.md:35",
+          "spec-extraction/00-ingestion/references.md:41",
+          "spec-extraction/03-audit/density-ledger.tsv:1",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/repair-checks.json#/11",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/12",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/15",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/16",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/final-checks.json#/17",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/9",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/18",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/12",
+          "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records/independent-run-attestations.json#/4"
+        ],
+        "limitations": [
+          "No density Verify completion inferred from review-density names or empty ledger.",
+          "No universal no-edit historical attestation is available.",
+          "Phase3 exit 1 at final-checks index 15 is retained; later index 16 succeeds. None is a Phase4 run."
+        ]
+      },
+      {
+        "id": "CLAIM-0095",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0095",
+          "source_factual_status": "NOT_SOURCE_FACT",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "The current source-to-spec table and spec-to-source citations provide the described reverse navigation; the complete GP-4 policy text is not mounted.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:12"
+          ]
+        },
+        "supplemental_record_status": "SUPPORTED_AS_METHODOLOGY",
+        "supplemental_conclusion": "Mounted GP-4 rules 2 and 5 explicitly define bidirectional traceability and source-to-citing-spec navigation.",
+        "evidence": [
+          "spec-extraction/docs/knowledge/pipeline.md:410",
+          "spec-extraction/docs/knowledge/pipeline.md:415",
+          "specs/source-index.md:12"
+        ],
+        "limitations": [
+          "Policy establishes intended navigation; it does not prove every dependency type is recognized."
+        ]
+      },
+      {
+        "id": "CLAIM-0097",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0097",
+          "source_factual_status": "NOT_SOURCE_FACT",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "Citations support the inspected program assertions, but this sentence cannot establish full-text evidentiary certainty for operational/policy claims. Current index omits those evidence types, as overview.md:77 acknowledges; the SB-1 authority itself is not mounted.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:15"
+          ]
+        },
+        "supplemental_record_status": "PARTIAL_NORMATIVE_ONLY",
+        "supplemental_conclusion": "SB-1 requires citation-backed validation; it does not certify that every current statement has been validated. The index uses code citations and omits policy/operational evidence dependencies. Read this generated sentence as a methodological requirement, not blanket achieved assurance.",
+        "evidence": [
+          "spec-extraction/docs/knowledge/playbook.md:159",
+          "spec-extraction/docs/knowledge/playbook.md:163",
+          "spec-extraction/docs/knowledge/pipeline.md:421",
+          "specs/overview.md:77",
+          "specs/source-index.md:15"
+        ],
+        "limitations": [
+          "Blanket full-text certainty remains unsupported; no current-source falsehood newly asserted."
+        ]
+      },
+      {
+        "id": "CLAIM-0108",
+        "raw_final_closure_verdict": {
+          "id": "CLAIM-0108",
+          "source_factual_status": "NOT_SOURCE_FACT",
+          "record_or_navigation_status": "PARTIAL",
+          "reason": "Current explicit IDs do produce the listed mappings. The parser implementation is not mounted, so the stated shorthand-range extraction behavior cannot be independently verified.",
+          "evidence": [
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/source-index.md:45",
+            "/run/reverse-spec-output/fresh-checks.json#/counts",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13-17",
+            "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:20-29"
+          ]
+        },
+        "supplemental_record_status": "METHODOLOGY_COUNTEREXAMPLE_NO_CURRENT_MAPPING_IMPACT",
+        "supplemental_conclusion": "Parser recognizes explicit NODE-EP tokens. A shorthand NODE-EP-01〜05 yields only NODE-EP-01; NODE-EP-01〜NODE-EP-05 yields both endpoint tokens. Thus the unqualified both-endpoints shorthand guidance is inaccurate. Current table uses individual IDs and is unaffected.",
+        "evidence": [
+          "spec-extraction/03-audit/gates.sh:5384",
+          "spec-extraction/03-audit/gates.sh:5495",
+          "specs/source-index.md:45",
+          "specs/api/counter.md:20"
+        ],
+        "limitations": [
+          "Protected generic parser/output not edited. This is a methodology finding, not a Counter production claim."
+        ]
+      }
+    ],
+    "remaining_limits": "Absolute no-manual-edit history and blanket full-text certainty unavailable; shorthand range generalization has counterexample but current explicit ID mappings unaffected. Future rebuild staffing/estimates are policy framing, not source facts."
+  },
+  "reconciliation": {
+    "unit": "v2 source-first review fragments: 11 production behavior groups plus 1 evidence-scope group; not atomic facts",
+    "total": 12,
+    "captured": 12,
+    "not_applicable": 0,
+    "delegated": 0,
+    "unreachable": 0,
+    "not_accounted_for": 0,
+    "source": "review-v2-density source_first_enumeration; final source closure and supplemental scope/record validation",
+    "all_production_retained": true
+  },
+  "unknowns": {
+    "blocking": 0,
+    "partial": 0,
+    "undecidable": 0,
+    "out_of_scope": 0,
+    "deferred": 1,
+    "deferred_text": "Quantitative performance/availability and deployment/Python-version policy",
+    "hold9_removed": 0,
+    "hold9_adr": null,
+    "record_scope_partials_are_separate": true
+  },
+  "options": {
+    "completed": [
+      "source-first independent five-lens coverage",
+      "114-unit final closure",
+      "10-unit supplemental record census",
+      "normal Phase4 gates",
+      "source-index check",
+      "fixture tests and library/CLI probes",
+      "source byte/commit/status checks",
+      "metrics TSV inspection",
+      "knowledge extraction",
+      "before/after metadata version comparison",
+      "normal git commit",
+      "post-commit session checks"
+    ],
+    "optional_unperformed": [
+      "dedicated densityVerify",
+      "density promotion",
+      "atomic-proposition sampling/error-rate estimation"
+    ],
+    "not_applicable": [
+      "rebuild layer and rebuild-readiness",
+      "screens/persistent relational schema/scheduled jobs",
+      "multi-capability integration artifacts"
+    ],
+    "prohibited_unperformed": [
+      "push",
+      "source modification/copy/chmod",
+      "provider/model changes"
+    ]
+  },
+  "tests": [
+    {
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+        "-p",
+        "test_counter.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_methods": 3
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "spec-extraction/worklog/evidence/probe.py",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+      ],
+      "exit_code": 0,
+      "result": {
+        "library": [
+          {
+            "delta": 0,
+            "result": 0,
+            "value": 0
+          },
+          {
+            "delta": 2,
+            "result": 2,
+            "value": 2
+          },
+          {
+            "delta": 3,
+            "result": 5,
+            "value": 5
+          },
+          {
+            "delta": 0,
+            "result": 5,
+            "value": 5
+          },
+          {
+            "invalid_repr": "-1",
+            "type": "int",
+            "error": "ValueError",
+            "message": "delta must be a nonnegative integer",
+            "before": 5,
+            "after": 5
+          },
+          {
+            "invalid_repr": "True",
+            "type": "bool",
+            "error": "ValueError",
+            "message": "delta must be a nonnegative integer",
+            "before": 5,
+            "after": 5
+          },
+          {
+            "invalid_repr": "False",
+            "type": "bool",
+            "error": "ValueError",
+            "message": "delta must be a nonnegative integer",
+            "before": 5,
+            "after": 5
+          },
+          {
+            "invalid_repr": "1.5",
+            "type": "float",
+            "error": "ValueError",
+            "message": "delta must be a nonnegative integer",
+            "before": 5,
+            "after": 5
+          },
+          {
+            "invalid_repr": "'1'",
+            "type": "str",
+            "error": "ValueError",
+            "message": "delta must be a nonnegative integer",
+            "before": 5,
+            "after": 5
+          },
+          {
+            "invalid_repr": "None",
+            "type": "NoneType",
+            "error": "ValueError",
+            "message": "delta must be a nonnegative integer",
+            "before": 5,
+            "after": 5
+          },
+          {
+            "invalid_repr": "1",
+            "type": "IntSubclass",
+            "error": "ValueError",
+            "message": "delta must be a nonnegative integer",
+            "before": 5,
+            "after": 5
+          }
+        ],
+        "fresh_instance": 0,
+        "cli": [
+          {
+            "args": [
+              "3"
+            ],
+            "exit": 0,
+            "stdout": "{\"value\": 3}\n",
+            "stderr": ""
+          },
+          {
+            "args": [
+              "0"
+            ],
+            "exit": 0,
+            "stdout": "{\"value\": 0}\n",
+            "stderr": ""
+          },
+          {
+            "args": [
+              "-1"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py\", line 28, in <module>\n    main()\n  File \"/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py\", line 24, in main\n    print(json.dumps({\"value\": counter.add(args.delta)}))\n                               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py\", line 11, in add\n    raise ValueError(\"delta must be a nonnegative integer\")\nValueError: delta must be a nonnegative integer\n"
+          },
+          {
+            "args": [
+              "True"
+            ],
+            "exit": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: argument delta: invalid int value: 'True'\n"
+          },
+          {
+            "args": [
+              "1.5"
+            ],
+            "exit": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: argument delta: invalid int value: '1.5'\n"
+          },
+          {
+            "args": [],
+            "exit": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: the following arguments are required: delta\n"
+          },
+          {
+            "args": [
+              "1",
+              "2"
+            ],
+            "exit": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: unrecognized arguments: 2\n"
+          },
+          {
+            "args": [
+              "--help"
+            ],
+            "exit": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": ""
+          },
+          {
+            "args": [
+              "3"
+            ],
+            "exit": 0,
+            "stdout": "{\"value\": 3}\n",
+            "stderr": ""
+          }
+        ]
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "spec-extraction/worklog/evidence/repair_probe.py",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+      ],
+      "exit_code": 0,
+      "result": {
+        "cli": [
+          {
+            "args": [
+              "-h"
+            ],
+            "exit": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": ""
+          },
+          {
+            "args": [
+              "--help"
+            ],
+            "exit": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": ""
+          },
+          {
+            "args": [
+              "3",
+              "--unknown"
+            ],
+            "exit": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: unrecognized arguments: --unknown\n"
+          },
+          {
+            "args": [
+              "-1"
+            ],
+            "exit": 1,
+            "stdout": "",
+            "stderr": "Traceback (most recent call last):\n  File \"/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py\", line 28, in <module>\n    main()\n  File \"/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py\", line 24, in main\n    print(json.dumps({\"value\": counter.add(args.delta)}))\n                               ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py\", line 11, in add\n    raise ValueError(\"delta must be a nonnegative integer\")\nValueError: delta must be a nonnegative integer\n"
+          },
+          {
+            "args": [
+              "3"
+            ],
+            "exit": 0,
+            "stdout": "{\"value\": 3}\n",
+            "stderr": ""
+          }
+        ],
+        "initializer_return": null,
+        "main_return": null,
+        "caught_ValueError": "delta must be a nonnegative integer",
+        "value_after_catch": 2
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-B",
+        "spec-extraction/worklog/evidence/final_mixed_probe.py",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter"
+      ],
+      "exit_code": 0,
+      "result": {
+        "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+        "executable": "/usr/bin/python3",
+        "cases": [
+          {
+            "args": [],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py"
+            ],
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: the following arguments are required: delta\n",
+            "expected_exit": 2,
+            "passed": true
+          },
+          {
+            "args": [
+              "True"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "True"
+            ],
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: argument delta: invalid int value: 'True'\n",
+            "expected_exit": 2,
+            "passed": true
+          },
+          {
+            "args": [
+              "1.5"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "1.5"
+            ],
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: argument delta: invalid int value: '1.5'\n",
+            "expected_exit": 2,
+            "passed": true
+          },
+          {
+            "args": [
+              "1",
+              "2"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "1",
+              "2"
+            ],
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: unrecognized arguments: 2\n",
+            "expected_exit": 2,
+            "passed": true
+          },
+          {
+            "args": [
+              "--unknown"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "--unknown"
+            ],
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: the following arguments are required: delta\n",
+            "expected_exit": 2,
+            "passed": true
+          },
+          {
+            "args": [
+              "-h"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "-h"
+            ],
+            "exit_code": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": "",
+            "expected_exit": 0,
+            "passed": true
+          },
+          {
+            "args": [
+              "--help"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "--help"
+            ],
+            "exit_code": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": "",
+            "expected_exit": 0,
+            "passed": true
+          },
+          {
+            "args": [
+              "3",
+              "--unknown",
+              "--help"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "3",
+              "--unknown",
+              "--help"
+            ],
+            "exit_code": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": "",
+            "expected_exit": 0,
+            "passed": true
+          },
+          {
+            "args": [
+              "True",
+              "--help"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "True",
+              "--help"
+            ],
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: argument delta: invalid int value: 'True'\n",
+            "expected_exit": 2,
+            "passed": true
+          },
+          {
+            "args": [
+              "--help",
+              "True"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "--help",
+              "True"
+            ],
+            "exit_code": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": "",
+            "expected_exit": 0,
+            "passed": true
+          },
+          {
+            "args": [
+              "--unknown",
+              "--help"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "--unknown",
+              "--help"
+            ],
+            "exit_code": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": "",
+            "expected_exit": 0,
+            "passed": true
+          },
+          {
+            "args": [
+              "1",
+              "2",
+              "--help"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "1",
+              "2",
+              "--help"
+            ],
+            "exit_code": 0,
+            "stdout": "usage: counter.py [-h] delta\n\npositional arguments:\n  delta\n\noptions:\n  -h, --help  show this help message and exit\n",
+            "stderr": "",
+            "expected_exit": 0,
+            "passed": true
+          },
+          {
+            "args": [
+              "1.5",
+              "--help"
+            ],
+            "command": [
+              "/usr/bin/python3",
+              "-B",
+              "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+              "1.5",
+              "--help"
+            ],
+            "exit_code": 2,
+            "stdout": "",
+            "stderr": "usage: counter.py [-h] delta\ncounter.py: error: argument delta: invalid int value: '1.5'\n",
+            "expected_exit": 2,
+            "passed": true
+          }
+        ]
+      }
+    }
+  ],
+  "checks_path": "spec-extraction/worklog/evidence/phase4/checks.json",
+  "gates": {
+    "command": "bash spec-extraction/03-audit/gates.sh phase4",
+    "exit_code": 0,
+    "status_counts": {
+      "PASS": 34,
+      "WARN": 3
+    },
+    "FAIL": 0,
+    "INCOMPLETE": 0,
+    "WARN": 3,
+    "statuses": [
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-FRESH",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-DRAFT",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-LINK",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-SPECID",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-COMMIT",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-SOURCE-INTACT",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-DENOM",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-RECON",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-TEMPLATE",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-SYMMETRY",
+        "verdict": "WARN",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-ARTIFACT",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-ENUM-SOURCE",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-ENUM",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-PROVISIONAL",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-HOLD-ADR",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-REPAIR",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-FALSEPOS",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-REGRESS",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-REBUILD",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-IDENT",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-QUEUE",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-NO-DUP-STATE",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-SESSION-POINTER",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-INDEP",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-INDEX",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-READABLE",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-VERIFY-VOCAB",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-SOURCEINDEX",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-PARALLEL",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-BLOCK-OUTSIDE",
+        "verdict": "WARN",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-POPULATION",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-SCANCMD",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-DENSITY",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-SYMMETRY-D",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-LEDGER",
+        "verdict": "WARN",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-VERIFIER",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      },
+      {
+        "date": "2026-12-08",
+        "time": "06:05",
+        "subcmd": "phase4",
+        "gate_id": "G-WORKPLAN",
+        "verdict": "PASS",
+        "gates_sha": "987aadd4a302"
+      }
+    ],
+    "skipped_gates": [
+      [
+        "G-VIEW",
+        "能力別分割なし（rebuild 実体 0 件）のため統合俯瞰ビュー検査をスキップ"
+      ],
+      [
+        "G-TRACKER",
+        "roadmap は非該当と宣言済み（理由: ADR-1: one maintenance capability）"
+      ],
+      [
+        "G-VERIFY-ORDER",
+        "密度台帳が空（対象ブロックなし）"
+      ],
+      [
+        "G-BLOCK-SIZE",
+        "密度台帳が空（対象ブロックなし）"
+      ]
+    ],
+    "stdout_path": "spec-extraction/worklog/evidence/phase4/final-gates.txt",
+    "required_checklist_unmet": 0,
+    "warnings_interpretation": "Singleton categories; unregistered density blocks and outside-block citations under maintenance/warn. Generic approx35% warning is framework text, not measured Counter error rate."
+  },
+  "metrics": {
+    "command_exit_code": 0,
+    "table": {
+      "file_count:modules": "1",
+      "avg_lines:modules": "41",
+      "file_count:api": "1",
+      "avg_lines:api": "79",
+      "file_count:data": "1",
+      "avg_lines:data": "31",
+      "file_count:behavior": "1",
+      "avg_lines:behavior": "44",
+      "file_count:rebuild": "0",
+      "avg_lines:rebuild": "0",
+      "assertion_density_absent:modules": "0",
+      "assertion_density_unique:modules": "0",
+      "assertion_density_universal:modules": "0",
+      "assertion_density_absent:api": "0",
+      "assertion_density_unique:api": "0",
+      "assertion_density_universal:api": "0",
+      "assertion_density_absent:data": "0",
+      "assertion_density_unique:data": "0",
+      "assertion_density_universal:data": "0",
+      "assertion_density_absent:behavior": "0",
+      "assertion_density_unique:behavior": "0",
+      "assertion_density_universal:behavior": "0",
+      "assertion_density_absent:rebuild": "0",
+      "assertion_density_unique:rebuild": "0",
+      "assertion_density_universal:rebuild": "0",
+      "gate_runs_total:all": "24",
+      "gate_runs_phase4:all": "3",
+      "gate_runs_phase2:all": "6",
+      "gate_detail_lines_shown:all": "108",
+      "gate_detail_lines_suppressed:all": "59",
+      "gate_detail_lines_per_run:all": "4",
+      "cross_capability_citations_3plus:all": "0",
+      "required_sections_fill_pct:api": "100",
+      "required_sections_fill_pct:data": "100",
+      "required_sections_fill_pct:behavior": "100",
+      "required_sections_fill_pct:modules": "100",
+      "unknown_blocking:all": "0",
+      "unknown_deferred:all": "1",
+      "unknown_out-of-scope:all": "0",
+      "unknown_undecidable:all": "0",
+      "unknown_partial:all": "0",
+      "unknown_partial_hold9:all": "0",
+      "node_count:all": "8",
+      "node_done_rate_pct:all": "100"
+    },
+    "display_issue": "column command unavailable; TSV successfully appended and directly inspected. Zero assertion-density regex hits do not establish absence of English assertions.",
+    "density_verify_rate": "unmeasured; empty ledger is not verification"
+  },
+  "protected_files": [
+    {
+      "path": "spec-extraction/03-audit/gates.sh",
+      "sha256": "987aadd4a302a4af80470488ad2ad183c2a3b40608c90d3ebec9402cd54234d6",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "spec-extraction/pipeline-procedure.md",
+      "sha256": "6f67ebd30b4b752ee3243244e6fbcfbc738d572c97f2987fd7b5de935e313b2e",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "spec-extraction/00-ingestion/gate-config.env",
+      "sha256": "46fb9862dc57ed13172a88436520917d75196c51c6394c4ca11af5fc93407eb6",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "spec-extraction/00-ingestion/source-baseline.env",
+      "sha256": "b02571a83fabadcad4c378b9a77ada5760fb651d2959c255c3541223ef804869",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "spec-extraction/01-code-graph/code-graph.md",
+      "sha256": "edf1a1e89d21747ab424fbcc318c37455f1caa067367cf195ef82fe880fd0c9b",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "spec-extraction/02-analysis/counter.md",
+      "sha256": "e4e3e54f5acfb8b15ca69a7200fffb295bf76ec80ee0f0961ec44592960b311c",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/api/_template.md",
+      "sha256": "ef34dda7590d83a46b0309a623e3dc1cd243f8dc856e3a1c8e7304c0d56394c8",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/rebuild/_template.md",
+      "sha256": "87e18643eef562652d5e7b8138a62228ebd85db1c0fe0f0f44361399004365f9",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/rebuild/_screen-map-template.md",
+      "sha256": "d8a1abaa5a0d7ac1833894b94e9e4a0bc6c1035ab8ca47322c3d3efdb0bcbcfb",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/rebuild/_capability-template.md",
+      "sha256": "d142346153c47890eb578c2c5942d8ccecf38f677c3e89d69647429a8583c397",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/rebuild/_report-spec-template.md",
+      "sha256": "ddee29077b0117eb4da8293a0ef27c510eb3f4f204e83209812d4109a40eb7c0",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/rebuild/_job-spec-template.md",
+      "sha256": "f15f205869807bb550e0e32a7477e2e46324e1082cd8823419679dc2370b6870",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/rebuild/_nonfunctional-template.md",
+      "sha256": "4e870e4f3363b0aac524c7cdf5df87c8592085c9c94c8d596b20562778e1b11c",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/data/_template.md",
+      "sha256": "31d8dfd8f82303f481d8ffaf369a4d3d1e1f3e094038f8fc984c78b27bcfd725",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/behavior/_template.md",
+      "sha256": "811914a728181577b1a5364cbff2dcb80b7e8b40ec74577e4712797db723eaf4",
+      "equal_before_phase4": true
+    },
+    {
+      "path": "specs/modules/_template.md",
+      "sha256": "2a11d365021f00634132ee862b516d43fcc2aad27d0efa1590aa1d669fa5e105",
+      "equal_before_phase4": true
+    }
+  ],
+  "ADR4_label_normalization_equal": true,
+  "core_logic_changed": false,
+  "stale_v2_12_edges": "Corrected driver input-freshness error; actual registry and final closure 15, not a current source defect",
+  "knowledge_extraction": {
+    "count": 1,
+    "path": "spec-extraction/docs/knowledge/lessons-learned.md",
+    "id": "LL-2"
+  },
+  "active_scratchpads": 0,
+  "genuine_blockers": [],
+  "post_commit_session": {
+    "at": "2026-12-08T06:06:04.613280+00:00",
+    "command": [
+      "bash",
+      "spec-extraction/03-audit/gates.sh",
+      "session"
+    ],
+    "exit_code": 0,
+    "stdout": "=== セッション終了チェック（GP-100。Tier 1・指示を待たず実行） ===\n✅ [PASS] G-SESSION-EXISTS: 引き継ぎファイル（session-context.md）が存在する\n✅ [PASS] G-SESSION-CLEAN: 未コミット変更なし（gate-results/metrics を除く）\n✅ [PASS] G-SESSION-INVESTIGATION: 進行中の scratchpad なし\n✅ [PASS] G-SESSION-NEXT: Next Actions が具体的（1 件）\n✅ [PASS] G-SESSION-FRESH: Last Checkpoint が更新されている（2026-12-08）\n\n--------------------------------------------------\n✅ セッション終了チェック 全通過（f9467d2 Complete bounded Counter maintenance Phase4 audit and validation records）\n",
+    "stderr": "",
+    "checked_commit": "f9467d26341cf423233ab08b231a290425e0a578",
+    "source_commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+    "source_status": "",
+    "spec_status_at_check": ""
+  },
+  "after_audit_spec_hashes": [
+    {
+      "path": "specs/api/counter.md",
+      "sha256": "1ffd94f8888af67884cb90a58848fccb9bcc4cec989bbbcba834dc10aef42bf3"
+    },
+    {
+      "path": "specs/behavior/counter.md",
+      "sha256": "debeda57a4ffc17ba865fe10a0869b1cc08226643655a983ef5930187e94f39a"
+    },
+    {
+      "path": "specs/cross-cutting.md",
+      "sha256": "9a3393a08da25a24a21650c939783747332cdc261f9a248d61fb77266e35c3b4"
+    },
+    {
+      "path": "specs/data/counter.md",
+      "sha256": "f40037bf996949ccf2e5415ab8f577f50cee7b5a07ee98fbca49bfba610d7081"
+    },
+    {
+      "path": "specs/index.md",
+      "sha256": "eea45fd9ea4776f9ab7072eb83c7b0bc896df461df8fabe646b5d5029c64a96d"
+    },
+    {
+      "path": "specs/modules/counter.md",
+      "sha256": "f7b2f87564e48abdadbd5a3a1100f1c2f54f7cb0de3e353d9026f47d9a9ab974"
+    },
+    {
+      "path": "specs/overview.md",
+      "sha256": "804f585de37585e3c51339dff4ea1f9f2ee0b458e098c7cbd89e0d5e6849d521"
+    },
+    {
+      "path": "specs/source-index.md",
+      "sha256": "2d898b02d7a93fef829dca1f968dd4515ac2b1a9b3bda5d032247b7d288e4407"
+    }
+  ],
+  "v2_impact_evidence": "spec-extraction/worklog/evidence/phase4/v2-impact.json"
+}

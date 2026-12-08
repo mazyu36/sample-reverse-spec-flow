@@ -1,0 +1,8 @@
+test_accumulates (test_counter.CounterTest.test_accumulates) ... ok
+test_initial (test_counter.CounterTest.test_initial) ... ok
+test_rejects_invalid_and_keeps_state (test_counter.CounterTest.test_rejects_invalid_and_keeps_state) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.000s
+
+OK

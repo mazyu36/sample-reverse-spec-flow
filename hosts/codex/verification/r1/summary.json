@@ -1,0 +1,121 @@
+{
+  "status": "passed",
+  "scope": {
+    "os": "Linux aarch64",
+    "codex_cli": "0.162.0",
+    "provider": "amazon-bedrock",
+    "model": "openai.gpt-6-astra",
+    "runtime": "explicit Docker boundary",
+    "purpose": "maintenance",
+    "playbook": null,
+    "production_files": 1,
+    "nodes": 8,
+    "edges": 15,
+    "analysis_ids": 18,
+    "authored_specifications": 5
+  },
+  "phase4": {
+    "exit_code": 0,
+    "fail": 0,
+    "incomplete": 0,
+    "warn": 3
+  },
+  "source_unchanged": true,
+  "source_code_units_supported": 74,
+  "body_line_units": 114,
+  "source_code_scope": "Final strict source-only pass: 74 CONFIRMED, 3 navigation-only NOT_SOURCE_FACT of 77 selected line units. Earlier 77-source-containing count is retained as historical classification, not 77 confirmed source facts. Ten mixed operational/navigation portions were separately supplemented with primary records; no all-prose/atomic-error guarantee.",
+  "boundary_probe": "boundary.json",
+  "native_sandbox": "unsupported on this host: UID-map or loopback setup refused; no automatic fallback",
+  "unmeasured": [
+    "native spawn_agent isolation",
+    "native sandbox on other hosts",
+    "other OS/CLI versions",
+    "rebuild-purpose/full-density or playbook workflows",
+    "large-codebase CLI-alone scaling"
+  ],
+  "configuration": "No provider/model override. Each container uses a fresh read-only client-settings snapshot; original whole-file hash changed during the earlier live host session (writer undetermined), while provider/model names stayed equal. Container runs record their before/after hashes.",
+  "generic_fix": "Two source-index output labels clarified; no predicates/parser/count/threshold logic changed.",
+  "source_only_final_review": {
+    "selected_line_units": 77,
+    "confirmed": 74,
+    "not_source_fact": 3,
+    "partial": 0,
+    "refuted": 0,
+    "excluded_ids": [
+      "CLAIM-0039",
+      "CLAIM-0081",
+      "CLAIM-0091"
+    ],
+    "result": "source-only-result.json",
+    "input": "source-only-input.json",
+    "run": "source-only-run.json",
+    "scope": "Source-containing portions only. Three navigation-only units reclassified; no historical, runtime-environment, policy or document-location proof."
+  },
+  "historical_evidence": "validation-handoff.json and validation-review-manifest.json preserve the pre-Phase4 state, including then-pending markers and earlier classifications. Final state is summary.json and validation-result.json, with source-only final review recorded separately.",
+  "final_package": {
+    "runtime_result": "packaged-runtime-result.json",
+    "runtime_run": "packaged-runtime-run.json",
+    "runner_sha256": "633351ac2bec7ed1db707f726e115e3a24ae3a2072fa57242036c76d0d6cbe34",
+    "image_id": "sha256:8964d75a69c3713d5aaf3f2b4d1af8e661525cbea5e4228062bc30af90cf7cc7",
+    "container_home": "/home/me",
+    "phase4": {
+      "exit_code": 0,
+      "totals": {
+        "PASS": 34,
+        "FAIL": 0,
+        "INCOMPLETE": 0,
+        "WARN": 3,
+        "SKIP": 4
+      }
+    },
+    "session": {
+      "exit_code": 0,
+      "totals": {
+        "PASS": 5,
+        "FAIL": 0,
+        "INCOMPLETE": 0,
+        "WARN": 0
+      }
+    },
+    "specification_files_byte_identical": 19,
+    "specification_sha256": {
+      "specs/overview.md": "804f585de37585e3c51339dff4ea1f9f2ee0b458e098c7cbd89e0d5e6849d521",
+      "specs/cross-cutting.md": "9a3393a08da25a24a21650c939783747332cdc261f9a248d61fb77266e35c3b4",
+      "specs/source-index.md": "2d898b02d7a93fef829dca1f968dd4515ac2b1a9b3bda5d032247b7d288e4407",
+      "specs/index.md": "eea45fd9ea4776f9ab7072eb83c7b0bc896df461df8fabe646b5d5029c64a96d",
+      "specs/AGENTS.md": "81f0953d37b7428cd02091473b143abd1667139aaf25c191429b0598539233b2",
+      "specs/api/_template.md": "ef34dda7590d83a46b0309a623e3dc1cd243f8dc856e3a1c8e7304c0d56394c8",
+      "specs/api/counter.md": "1ffd94f8888af67884cb90a58848fccb9bcc4cec989bbbcba834dc10aef42bf3",
+      "specs/rebuild/_template.md": "87e18643eef562652d5e7b8138a62228ebd85db1c0fe0f0f44361399004365f9",
+      "specs/rebuild/_screen-map-template.md": "d8a1abaa5a0d7ac1833894b94e9e4a0bc6c1035ab8ca47322c3d3efdb0bcbcfb",
+      "specs/rebuild/_capability-template.md": "d142346153c47890eb578c2c5942d8ccecf38f677c3e89d69647429a8583c397",
+      "specs/rebuild/_report-spec-template.md": "ddee29077b0117eb4da8293a0ef27c510eb3f4f204e83209812d4109a40eb7c0",
+      "specs/rebuild/_job-spec-template.md": "f15f205869807bb550e0e32a7477e2e46324e1082cd8823419679dc2370b6870",
+      "specs/rebuild/_nonfunctional-template.md": "4e870e4f3363b0aac524c7cdf5df87c8592085c9c94c8d596b20562778e1b11c",
+      "specs/data/_template.md": "31d8dfd8f82303f481d8ffaf369a4d3d1e1f3e094038f8fc984c78b27bcfd725",
+      "specs/data/counter.md": "f40037bf996949ccf2e5415ab8f577f50cee7b5a07ee98fbca49bfba610d7081",
+      "specs/behavior/_template.md": "811914a728181577b1a5364cbff2dcb80b7e8b40ec74577e4712797db723eaf4",
+      "specs/behavior/counter.md": "debeda57a4ffc17ba865fe10a0869b1cc08226643655a983ef5930187e94f39a",
+      "specs/modules/_template.md": "2a11d365021f00634132ee862b516d43fcc2aad27d0efa1590aa1d669fa5e105",
+      "specs/modules/counter.md": "f7b2f87564e48abdadbd5a3a1100f1c2f54f7cb0de3e353d9026f47d9a9ab974"
+    },
+    "fixture_commit": "6e4bf1b3909c83dde14854d564f6ad57c9f7def2",
+    "fixture_clean": true,
+    "placed_runner_dockerfile_and_host_docs_equal": true,
+    "boundary": "boundary-final.json",
+    "boundary_run": "boundary-final-run.json",
+    "timeout_run": "boundary-timeout-run.json",
+    "note": "Final package uses a generic container home and records its runner hash. Docker image rebuilt from delivered Dockerfile; Bedrock, Phase4, unittest, source immutability, absent-producer/readonly boundary and timeout cleanup rechecked. Earlier R1 trial records retain their original image/config hashes.",
+    "logs": {
+      "phase4_stdout": "packaged-phase4.txt",
+      "session_stdout": "packaged-session.txt",
+      "unittest_stderr": "packaged-unittest.txt"
+    }
+  },
+  "framework_checks": {
+    "record": "framework-checks.json",
+    "passed": 2631,
+    "failed": 0,
+    "exit_code": 0
+  }
+}

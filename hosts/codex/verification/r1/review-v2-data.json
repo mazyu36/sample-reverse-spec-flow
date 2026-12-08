@@ -1,0 +1,171 @@
+{
+  "lens": "data",
+  "source_commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+  "verdict": "UPHELD",
+  "source_first_enumeration": [
+    {
+      "element": "Instance state and initialization/reset",
+      "observation": "Counter has one source-declared persistent field, _value. __init__ assigns built-in integer 0 to the receiver, including when invoked again. Normal construction gives separate instances independent integer state; there is no class accumulator.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:7"
+      ],
+      "spec_comparison": "Covered by the state schema and explicit reset/fresh-instance description.",
+      "spec_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:22",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:27",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:35"
+      ]
+    },
+    {
+      "element": "Externally reachable field writes and deletion",
+      "observation": "The ordinary Python instance attribute is not protected by a property, slots, or custom attribute hooks. Callers can assign _value directly, use setattr or the instance dictionary, or delete it. Thus negative, None, non-integer, aliased mutable, or missing state is possible without a production-source change. These possibilities were independently identified before reading the specs.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:7",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:12",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:16"
+      ],
+      "spec_comparison": "The specs expressly acknowledge direct reassignment, including None, and restrict the nonnegative integer invariant to initialized instances changed only through add. They do not claim enforced encapsulation. Deletion and dictionary assignment are not separately exemplified, but do not contradict that qualified maintenance description.",
+      "spec_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:22",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:27",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:36",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/overview.md:52"
+      ]
+    },
+    {
+      "element": "Delta schema and rejected-input state preservation",
+      "observation": "add accepts only exact built-in int values >= 0, including zero and excluding bool and int subclasses. Type annotations do not coerce. The short-circuit predicate raises ValueError with the literal message before accessing or writing _value for invalid delta.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:11",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:12",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:14",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:17",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:20"
+      ],
+      "spec_comparison": "Covered, including exact type, zero, no coercion, rejection message, and preservation.",
+      "spec_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:37",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:57",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:26",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:27"
+      ]
+    },
+    {
+      "element": "Accumulation mutation and its conditional invariant",
+      "observation": "add applies augmented assignment to the current _value and returns the resulting attribute. Only delta is validated. Under ordinary initialized method-only usage, state remains a nonnegative integer with no application maximum. After external writes, arithmetic may instead yield a different type or fail; missing state can raise AttributeError, and None state can cause TypeError for a valid delta. In-place operations on externally supplied objects can involve their own mutation semantics.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:7",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:10",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:12",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:13",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:9"
+      ],
+      "spec_comparison": "The stated invariant and integer return type are qualified by ordinary supported state; external tampering is explicitly unguarded. The specs do not promise normalization of arbitrary externally written state.",
+      "spec_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:27",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:36",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:48",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:24"
+      ]
+    },
+    {
+      "element": "Read ownership and returned object",
+      "observation": "value directly returns _value without copying, validation, conversion, or mutation. Its int annotation does not enforce a runtime return schema. If an external caller installs a mutable object, the returned object aliases that field; ordinary integer state is immutable.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:16"
+      ],
+      "spec_comparison": "Covered as a direct read of the current attribute, annotated int, with no explicit state validation; no defensive-copy or ownership-isolation guarantee is made.",
+      "spec_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:49",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:74",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/modules/counter.md:28"
+      ]
+    },
+    {
+      "element": "CLI input state and lifetime",
+      "observation": "main creates a local parser, declares one positional delta converted by int, stores parse results in args, then constructs a fresh local Counter. Parsed negative integers reach add validation. No Counter is retained by main between calls.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:20",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:21",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:22",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:23",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:24"
+      ],
+      "spec_comparison": "Covered by CLI parameter, sequencing, and fresh-instance lifetime descriptions.",
+      "spec_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:39",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:36",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/behavior/counter.md:40",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/cross-cutting.md:8"
+      ]
+    },
+    {
+      "element": "External output schema and persistence boundary",
+      "observation": "After successful add, main creates a transient one-key dict with value equal to the add return, serializes through json.dumps, and prints. For ordinary successful CLI execution this is a nonnegative integer JSON number. The production module has no database/file persistence operation. The script guard invokes main; main and __init__ implicitly return None on normal completion.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:1",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:2",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:7",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:24",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:27",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:28"
+      ],
+      "spec_comparison": "Covered by the transient result schema, normal-completion return descriptions, and in-memory scope.",
+      "spec_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:16",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:23",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:47",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:50",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/api/counter.md:51"
+      ]
+    },
+    {
+      "element": "Evidence and graph mapping",
+      "observation": "Tests provide examples for initial zero, two increments, and four invalid deltas preserving state. README declares counter.py the complete production scope. Tests do not establish encapsulation or exhaust external writes. Source-declared owners are the Counter class, its initializer/add/value methods, and main within one module; process arguments and printed JSON are the explicit application I/O sites.",
+      "source_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:6",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:9",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py:14",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md:5",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:5",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:6",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:9",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:15",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:19",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:22",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py:24"
+      ],
+      "spec_comparison": "The graph contains the corresponding eight nodes and fifteen listed edges. Initializer/add/value dataflow edges identify the Counter state owner; external reassignment is documented in the data/API specs rather than as a separate graph node. Five authored spec IDs and two navigation documents are present alongside cross-cutting material. The eighteen referenced analysis IDs are labels, not independent evidence of data completeness.",
+      "spec_evidence": [
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:8",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:13",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:22",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:32",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:35",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:36",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:37",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/spec-extraction/01-code-graph/code-graph.md:46",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/index.md:5",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec/specs/data/counter.md:27"
+      ]
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "UPHELD means no known counterexample to data and ownership maintenance completeness in the inspected production scope; it is not general verification or rebuild-readiness approval.",
+    "Source-present static review: counter.py, test_counter.py, and README.md were read before generated specification or graph contents. Source was neither modified nor copied. Behavioral examples in this review are source-derived, not executed observations; no tests, builds, or runtime probes were run.",
+    "The source_commit field identifies the user-supplied source baseline. Git metadata was not inspected to independently authenticate that commit or working-tree identity.",
+    "Only the authorized source evidence, specs, and graph area were inspected. Producer worklogs, analysis ledgers, gate results, referenced decisions, runtime settings/authentication, and OS baseline were not inspected; producer execution claims and density verification therefore remain unverified. No full-density or rebuild criterion was imposed.",
+    "External reassignment, deletion, aliasing, and reinitialization were considered using ordinary Python attribute semantics. Arbitrary monkeypatches, custom receiver implementations, concurrent interleavings, and interpreter/resource failures were not exhaustively enumerated. The specs already condition their integer invariant on ordinary initialized method-only usage (specs/data/counter.md:27) and acknowledge unguarded direct writes (specs/api/counter.md:36).",
+    "Graph counts and analysis-ID references were treated as navigation claims, not proof of coverage. Referenced analysis definitions outside the authorized graph/spec artifacts were not inspected. Draft/unverified labels and unavailable execution evidence are limitations, not source contradictions."
+  ]
+}

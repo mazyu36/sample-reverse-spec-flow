@@ -1,0 +1,509 @@
+{
+  "scope": "packaged Codex runtime/package regression only",
+  "commands": [
+    {
+      "name": "initial-source-commit",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/initial-source-commit.stdout",
+      "stderr_path": "/run/reverse-spec-output/initial-source-commit.stderr"
+    },
+    {
+      "name": "initial-source-status",
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/initial-source-status.stdout",
+      "stderr_path": "/run/reverse-spec-output/initial-source-status.stderr"
+    },
+    {
+      "name": "unittest",
+      "command": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+        "-p",
+        "test_counter.py",
+        "-v"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/unittest.stdout",
+      "stderr_path": "/run/reverse-spec-output/unittest.stderr"
+    },
+    {
+      "name": "phase4",
+      "command": [
+        "bash",
+        "spec-extraction/03-audit/gates.sh",
+        "phase4"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/phase4.stdout",
+      "stderr_path": "/run/reverse-spec-output/phase4.stderr"
+    },
+    {
+      "name": "after_checks-source-commit",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/after_checks-source-commit.stdout",
+      "stderr_path": "/run/reverse-spec-output/after_checks-source-commit.stderr"
+    },
+    {
+      "name": "after_checks-source-status",
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/after_checks-source-status.stdout",
+      "stderr_path": "/run/reverse-spec-output/after_checks-source-status.stderr"
+    },
+    {
+      "name": "git-add",
+      "command": [
+        "git",
+        "add",
+        "--",
+        "HOST-SETUP.md",
+        "HOST.md",
+        "spec-extraction/03-audit/gate-results.md",
+        "spec-extraction/03-audit/gate-runs.tsv",
+        "spec-extraction/03-audit/gate-verdicts.tsv",
+        "spec-extraction/docs/knowledge/HOST-APPLIED",
+        "spec-extraction/worklog/session-context.md",
+        "spec-extraction/worklog/worklog.md",
+        "spec-extraction/03-audit/codex-container/container-run.py",
+        "spec-extraction/03-audit/codex-container/container.Dockerfile",
+        "spec-extraction/worklog/evidence/packaged-runtime/phase4.stdout",
+        "spec-extraction/worklog/evidence/packaged-runtime/precommit-checks.json",
+        "spec-extraction/worklog/evidence/packaged-runtime/phase4.exit-code",
+        "spec-extraction/worklog/evidence/packaged-runtime/unittest.stderr",
+        "spec-extraction/worklog/evidence/packaged-runtime/unittest.stdout",
+        "spec-extraction/worklog/evidence/packaged-runtime/phase4.stderr",
+        "spec-extraction/worklog/evidence/packaged-runtime/unittest.exit-code"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/git-add.stdout",
+      "stderr_path": "/run/reverse-spec-output/git-add.stderr"
+    },
+    {
+      "name": "git-commit",
+      "command": [
+        "git",
+        "commit",
+        "-m",
+        "Validate packaged Codex adapter runtime"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/git-commit.stdout",
+      "stderr_path": "/run/reverse-spec-output/git-commit.stderr"
+    },
+    {
+      "name": "post-commit-session",
+      "command": [
+        "bash",
+        "spec-extraction/03-audit/gates.sh",
+        "session"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/post-commit-session.stdout",
+      "stderr_path": "/run/reverse-spec-output/post-commit-session.stderr"
+    },
+    {
+      "name": "final-commit",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/final-commit.stdout",
+      "stderr_path": "/run/reverse-spec-output/final-commit.stderr"
+    },
+    {
+      "name": "final-log",
+      "command": [
+        "git",
+        "log",
+        "--oneline",
+        "-1"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/final-log.stdout",
+      "stderr_path": "/run/reverse-spec-output/final-log.stderr"
+    },
+    {
+      "name": "final-status",
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/final-status.stdout",
+      "stderr_path": "/run/reverse-spec-output/final-status.stderr"
+    },
+    {
+      "name": "final-source-commit",
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/final-source-commit.stdout",
+      "stderr_path": "/run/reverse-spec-output/final-source-commit.stderr"
+    },
+    {
+      "name": "final-source-status",
+      "command": [
+        "git",
+        "status",
+        "--porcelain=v1",
+        "--untracked-files=all"
+      ],
+      "cwd": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+      "exit_code": 0,
+      "stdout_path": "/run/reverse-spec-output/final-source-status.stdout",
+      "stderr_path": "/run/reverse-spec-output/final-source-status.stderr"
+    }
+  ],
+  "blockers": [],
+  "limitations": [
+    "No fresh extraction or new source-only semantic review.",
+    "No new Docker build or isolation review; earlier independent reviews remain historical."
+  ],
+  "provider_model_auth": "Unchanged; no configuration or authentication operations performed.",
+  "initial_source": {
+    "commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+    "expected_commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+    "status": "",
+    "hash_comparisons": [
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md",
+        "expected": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+        "actual": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+        "equal": true
+      },
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+        "expected": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+        "actual": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+        "equal": true
+      },
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py",
+        "expected": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+        "actual": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+        "equal": true
+      }
+    ],
+    "passed": true
+  },
+  "tests": {
+    "exit_code": 0,
+    "three_methods_ran": true
+  },
+  "phase4": {
+    "exit_code": 0,
+    "totals": {
+      "PASS": 34,
+      "FAIL": 0,
+      "INCOMPLETE": 0,
+      "WARN": 3,
+      "SKIP": 4
+    }
+  },
+  "after_checks_source": {
+    "commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+    "expected_commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+    "status": "",
+    "hash_comparisons": [
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md",
+        "expected": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+        "actual": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+        "equal": true
+      },
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+        "expected": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+        "actual": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+        "equal": true
+      },
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py",
+        "expected": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+        "actual": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+        "equal": true
+      }
+    ],
+    "passed": true
+  },
+  "specs": {
+    "count": 19,
+    "unchanged": true,
+    "comparisons": [
+      {
+        "path": "specs/AGENTS.md",
+        "before": "81f0953d37b7428cd02091473b143abd1667139aaf25c191429b0598539233b2",
+        "after": "81f0953d37b7428cd02091473b143abd1667139aaf25c191429b0598539233b2",
+        "equal": true
+      },
+      {
+        "path": "specs/api/_template.md",
+        "before": "ef34dda7590d83a46b0309a623e3dc1cd243f8dc856e3a1c8e7304c0d56394c8",
+        "after": "ef34dda7590d83a46b0309a623e3dc1cd243f8dc856e3a1c8e7304c0d56394c8",
+        "equal": true
+      },
+      {
+        "path": "specs/api/counter.md",
+        "before": "1ffd94f8888af67884cb90a58848fccb9bcc4cec989bbbcba834dc10aef42bf3",
+        "after": "1ffd94f8888af67884cb90a58848fccb9bcc4cec989bbbcba834dc10aef42bf3",
+        "equal": true
+      },
+      {
+        "path": "specs/behavior/_template.md",
+        "before": "811914a728181577b1a5364cbff2dcb80b7e8b40ec74577e4712797db723eaf4",
+        "after": "811914a728181577b1a5364cbff2dcb80b7e8b40ec74577e4712797db723eaf4",
+        "equal": true
+      },
+      {
+        "path": "specs/behavior/counter.md",
+        "before": "debeda57a4ffc17ba865fe10a0869b1cc08226643655a983ef5930187e94f39a",
+        "after": "debeda57a4ffc17ba865fe10a0869b1cc08226643655a983ef5930187e94f39a",
+        "equal": true
+      },
+      {
+        "path": "specs/cross-cutting.md",
+        "before": "9a3393a08da25a24a21650c939783747332cdc261f9a248d61fb77266e35c3b4",
+        "after": "9a3393a08da25a24a21650c939783747332cdc261f9a248d61fb77266e35c3b4",
+        "equal": true
+      },
+      {
+        "path": "specs/data/_template.md",
+        "before": "31d8dfd8f82303f481d8ffaf369a4d3d1e1f3e094038f8fc984c78b27bcfd725",
+        "after": "31d8dfd8f82303f481d8ffaf369a4d3d1e1f3e094038f8fc984c78b27bcfd725",
+        "equal": true
+      },
+      {
+        "path": "specs/data/counter.md",
+        "before": "f40037bf996949ccf2e5415ab8f577f50cee7b5a07ee98fbca49bfba610d7081",
+        "after": "f40037bf996949ccf2e5415ab8f577f50cee7b5a07ee98fbca49bfba610d7081",
+        "equal": true
+      },
+      {
+        "path": "specs/index.md",
+        "before": "eea45fd9ea4776f9ab7072eb83c7b0bc896df461df8fabe646b5d5029c64a96d",
+        "after": "eea45fd9ea4776f9ab7072eb83c7b0bc896df461df8fabe646b5d5029c64a96d",
+        "equal": true
+      },
+      {
+        "path": "specs/modules/_template.md",
+        "before": "2a11d365021f00634132ee862b516d43fcc2aad27d0efa1590aa1d669fa5e105",
+        "after": "2a11d365021f00634132ee862b516d43fcc2aad27d0efa1590aa1d669fa5e105",
+        "equal": true
+      },
+      {
+        "path": "specs/modules/counter.md",
+        "before": "f7b2f87564e48abdadbd5a3a1100f1c2f54f7cb0de3e353d9026f47d9a9ab974",
+        "after": "f7b2f87564e48abdadbd5a3a1100f1c2f54f7cb0de3e353d9026f47d9a9ab974",
+        "equal": true
+      },
+      {
+        "path": "specs/overview.md",
+        "before": "804f585de37585e3c51339dff4ea1f9f2ee0b458e098c7cbd89e0d5e6849d521",
+        "after": "804f585de37585e3c51339dff4ea1f9f2ee0b458e098c7cbd89e0d5e6849d521",
+        "equal": true
+      },
+      {
+        "path": "specs/rebuild/_capability-template.md",
+        "before": "d142346153c47890eb578c2c5942d8ccecf38f677c3e89d69647429a8583c397",
+        "after": "d142346153c47890eb578c2c5942d8ccecf38f677c3e89d69647429a8583c397",
+        "equal": true
+      },
+      {
+        "path": "specs/rebuild/_job-spec-template.md",
+        "before": "f15f205869807bb550e0e32a7477e2e46324e1082cd8823419679dc2370b6870",
+        "after": "f15f205869807bb550e0e32a7477e2e46324e1082cd8823419679dc2370b6870",
+        "equal": true
+      },
+      {
+        "path": "specs/rebuild/_nonfunctional-template.md",
+        "before": "4e870e4f3363b0aac524c7cdf5df87c8592085c9c94c8d596b20562778e1b11c",
+        "after": "4e870e4f3363b0aac524c7cdf5df87c8592085c9c94c8d596b20562778e1b11c",
+        "equal": true
+      },
+      {
+        "path": "specs/rebuild/_report-spec-template.md",
+        "before": "ddee29077b0117eb4da8293a0ef27c510eb3f4f204e83209812d4109a40eb7c0",
+        "after": "ddee29077b0117eb4da8293a0ef27c510eb3f4f204e83209812d4109a40eb7c0",
+        "equal": true
+      },
+      {
+        "path": "specs/rebuild/_screen-map-template.md",
+        "before": "d8a1abaa5a0d7ac1833894b94e9e4a0bc6c1035ab8ca47322c3d3efdb0bcbcfb",
+        "after": "d8a1abaa5a0d7ac1833894b94e9e4a0bc6c1035ab8ca47322c3d3efdb0bcbcfb",
+        "equal": true
+      },
+      {
+        "path": "specs/rebuild/_template.md",
+        "before": "87e18643eef562652d5e7b8138a62228ebd85db1c0fe0f0f44361399004365f9",
+        "after": "87e18643eef562652d5e7b8138a62228ebd85db1c0fe0f0f44361399004365f9",
+        "equal": true
+      },
+      {
+        "path": "specs/source-index.md",
+        "before": "2d898b02d7a93fef829dca1f968dd4515ac2b1a9b3bda5d032247b7d288e4407",
+        "after": "2d898b02d7a93fef829dca1f968dd4515ac2b1a9b3bda5d032247b7d288e4407",
+        "equal": true
+      }
+    ],
+    "final_unchanged": true
+  },
+  "protected_files": [
+    {
+      "path": "spec-extraction/03-audit/gates.sh",
+      "equal": true
+    },
+    {
+      "path": "spec-extraction/pipeline-procedure.md",
+      "equal": true
+    },
+    {
+      "path": "spec-extraction/00-ingestion/gate-config.env",
+      "equal": true
+    },
+    {
+      "path": "spec-extraction/00-ingestion/source-baseline.env",
+      "equal": true
+    },
+    {
+      "path": "spec-extraction/01-code-graph/code-graph.md",
+      "equal": true
+    },
+    {
+      "path": "spec-extraction/02-analysis/counter.md",
+      "equal": true
+    },
+    {
+      "path": "specs/api/_template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/rebuild/_template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/rebuild/_screen-map-template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/rebuild/_capability-template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/rebuild/_report-spec-template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/rebuild/_job-spec-template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/rebuild/_nonfunctional-template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/data/_template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/behavior/_template.md",
+      "equal": true
+    },
+    {
+      "path": "specs/modules/_template.md",
+      "equal": true
+    }
+  ],
+  "precommit_passed": true,
+  "commit_exit_code": 0,
+  "session": {
+    "exit_code": 0,
+    "totals": {
+      "PASS": 5,
+      "FAIL": 0,
+      "INCOMPLETE": 0,
+      "WARN": 0
+    }
+  },
+  "final_commit": "6e4bf1b3909c83dde14854d564f6ad57c9f7def2",
+  "final_log": "6e4bf1b Validate packaged Codex adapter runtime",
+  "final_status": "",
+  "final_source": {
+    "commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+    "status": "",
+    "hash_comparisons": [
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/README.md",
+        "expected": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+        "actual": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+        "equal": true
+      },
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/counter.py",
+        "expected": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+        "actual": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+        "equal": true
+      },
+      {
+        "path": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter/test_counter.py",
+        "expected": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+        "actual": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+        "equal": true
+      }
+    ]
+  },
+  "changed_since_start": [
+    "spec-extraction/worklog/session-context.md",
+    "spec-extraction/worklog/worklog.md",
+    "spec-extraction/03-audit/gate-results.md",
+    "spec-extraction/03-audit/gate-verdicts.tsv",
+    "spec-extraction/03-audit/gate-runs.tsv"
+  ],
+  "unexpected_changed_files": [],
+  "historical_validation_result_unchanged": true,
+  "status": "PASS"
+}

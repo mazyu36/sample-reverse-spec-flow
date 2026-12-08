@@ -1,0 +1,7 @@
+{
+  "scope": "Two output labels only; no predicate, parser, count, purpose or density changes.",
+  "before_sha256": "ab79eedb23a97cb67d4235cc396cd6f3dfd9034eafaa8db5d751861088174419",
+  "after_sha256": "987aadd4a302a4af80470488ad2ad183c2a3b40608c90d3ebec9402cd54234d6",
+  "reverse_only_two_string_edits_equals_original": true,
+  "reason": "Independent CLI review found ambiguous zero specification-reference count; actual counter counts path:line syntax, not SPEC-ID links."
+}

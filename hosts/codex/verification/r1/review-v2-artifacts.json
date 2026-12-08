@@ -1,0 +1,81 @@
+{
+  "lens": "artifacts",
+  "source_commit": "f250655efe3d2468bca71e24b2e9352bd09dba3a",
+  "verdict": "UPHELD",
+  "source_first_enumeration": [
+    {
+      "element": "In-process API and mutable instance data",
+      "applicability": "Applicable: document initialization, accumulation, reads, validation and lifetime; no relational schema required.",
+      "source_evidence": [
+        "counter/counter.py:5-16: Counter initializes _value to 0, accepts only exact nonnegative ints, mutates and returns state, and exposes a read method.",
+        "counter/test_counter.py:6-20: initialization, accumulation, and rejected-input state preservation are evidence."
+      ],
+      "spec_evidence": [
+        "counter-spec/specs/data/counter.md:16-27: instance state, transient output field, qualified invariants and reset behavior.",
+        "counter-spec/specs/api/counter.md:20-57: library entry contracts and validation."
+      ]
+    },
+    {
+      "element": "CLI and JSON output",
+      "applicability": "Applicable: document required integer input, fresh Counter, output field and serialization, help/errors and script entry. A separate rebuild report artifact is not required for this maintenance scope.",
+      "source_evidence": [
+        "counter/counter.py:19-24: argparse integer delta, fresh Counter, json.dumps of a value field and print.",
+        "counter/counter.py:27-28: script guard invokes main."
+      ],
+      "spec_evidence": [
+        "counter-spec/specs/api/counter.md:39-66: input, help, JSON number, newline, errors and examples.",
+        "counter-spec/specs/behavior/counter.md:36-40: CLI ordering, terminal outcomes and lifetime.",
+        "counter-spec/spec-extraction/01-code-graph/code-graph.md:22-23: argument and output boundary nodes.",
+        "counter-spec/spec-extraction/01-code-graph/code-graph.md:38-48: success and error boundary flows."
+      ]
+    },
+    {
+      "element": "Operational usage and verification tasks",
+      "applicability": "CLI invocation and supplied unit-test command apply; no scheduler, background job, administration workflow or dedicated operations playbook is implemented or required.",
+      "source_evidence": [
+        "counter/README.md:3-5: describes in-memory counter, JSON result, test and CLI commands, and complete production scope.",
+        "counter/test_counter.py:23-24: unittest entry.",
+        "counter/counter.py:19-28: sole production command entry."
+      ],
+      "spec_evidence": [
+        "counter-spec/specs/overview.md:19-28: maintenance purpose and production scope.",
+        "counter-spec/specs/overview.md:67-73: usage/operation views and single capability.",
+        "counter-spec/specs/modules/counter.md:35-41: dependencies and verification references."
+      ]
+    },
+    {
+      "element": "Screens and visual assets",
+      "applicability": "Not applicable: the complete production file contains a library and text CLI, with no screen, UI navigation, rendering or visual asset requirement.",
+      "source_evidence": [
+        "counter/counter.py:1-28: complete production module.",
+        "counter/README.md:5: production scope is counter.py."
+      ],
+      "spec_evidence": [
+        "counter-spec/specs/overview.md:16-28: library/CLI identity and maintenance scope.",
+        "counter-spec/specs/rebuild/_screen-map-template.md:11-13: template marker and instruction to record non-applicability in ADR; this is not an authored screen artifact."
+      ]
+    },
+    {
+      "element": "Persistent storage and external data integration",
+      "applicability": "Not applicable: state is an instance attribute; output is a transient dictionary sent to stdout. No file/database persistence, migration or external service integration is implemented.",
+      "source_evidence": [
+        "counter/counter.py:1-2: argparse and json imports.",
+        "counter/counter.py:6-16: attribute-only state operations.",
+        "counter/counter.py:23-24: new instance and transient serialized result."
+      ],
+      "spec_evidence": [
+        "counter-spec/specs/data/counter.md:16-27: no persistence, nonrelational fields and instance lifetime.",
+        "counter-spec/specs/cross-cutting.md:7-9: validation, state lifetime and output."
+      ]
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "UPHELD means no known counterexample for artifact applicability and delivered maintenance coverage in the inspected scope; it does not certify general completeness, correctness, rebuild readiness or execution results.",
+    "Evidence paths are relative to /tmp/reverse-spec-codex-validation-oj4cn2uq. Source enumeration was completed from counter.py, test_counter.py and README.md before reading specs or graph.",
+    "Applicability ADR bodies could not be compared: specs/overview.md:19-28 and :73 cite ADR-1, and :65 cites ADR-3, while specs/AGENTS.md:58 locates decisions at spec-extraction/docs/decisions/decisions.md, outside the authorized specs and 01-code-graph read locations. Only visible ADR references and their stated scope rationales were assessed; formal ADR artifact-key dispositions remain unverified.",
+    "Static inspection only: no builds, tests, CLI probes or producer evidence records were executed/read. Producer execution claims at specs/api/counter.md:79 and analogous Verification sections were not independently validated. Runtime settings/auth, OS baseline, producer analysis/worklogs and web were not inspected.",
+    "Count cross-check: code-graph.md:8-23 contains 8 registered nodes and :32-46 contains 15 edges; authored specs expose 18 distinct analysis-ID references, not independently inspected analysis definitions. specs/index.md:5-10 lists 5 authored specs and generated source-index; index.md itself is the second navigation document, with cross-cutting.md separate. Templates were not counted as authored specifications.",
+    "The supplied source commit is the review identifier; repository HEAD/commit contents were not independently checked. The five authored specifications explicitly remain draft/unverified (for example specs/overview.md:3-7 and :77); optional density verification and unavailable audit ledgers were not treated as required artifacts or proof of completeness."
+  ]
+}

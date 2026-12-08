@@ -1,0 +1,24 @@
+{
+  "codex_version": "codex-cli 0.162.0",
+  "binary_sha256": "7993e8a93e93611bdb9b1129c22dcb2036d52f5065f548aa841468cccf36046a",
+  "image_id": "sha256:c1ceef843d197403aad1d2cdb30d034913ef6e825056e23d0c9f03210b07f592",
+  "model": "openai.gpt-6-astra",
+  "model_provider": "amazon-bedrock",
+  "user_config_snapshot_sha256": "efb4ff2554a559aad0dd7c966fbc8d918ccc7308fe92cc90b87f2c4d4ec8bba1",
+  "prompt_sha256": "fbdbba8850b618a6f81b1309bb56c5949e57986a8a7e61fa61e4556422bc72b8",
+  "container_name": "reverse-spec-codex-a6b432c9fa0243868a45c1da6bd1256a",
+  "source": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter",
+  "workspace": "/tmp/reverse-spec-codex-validation-oj4cn2uq/counter-spec",
+  "readonly_artifacts": [
+    "/tmp/reverse-spec-codex-validation-oj4cn2uq/final-closure",
+    "/tmp/reverse-spec-codex-validation-oj4cn2uq/review-v2-data",
+    "/tmp/reverse-spec-codex-validation-oj4cn2uq/review-v2-artifacts",
+    "/tmp/reverse-spec-codex-validation-oj4cn2uq/review-v2-density",
+    "/tmp/reverse-spec-codex-validation-oj4cn2uq/primary-records"
+  ],
+  "boundary": "Docker read-only root, source read-only, explicit workspace/output writes, no added capabilities, no daemon socket, fresh client state, hooks/MCP/apps disabled",
+  "client_settings_and_auth": "Read-only client configuration and optional AWS files remain accessible inside the container; these are runtime inputs, not analysis artifacts.",
+  "exit_code": 0,
+  "user_config_sha256_after": "efb4ff2554a559aad0dd7c966fbc8d918ccc7308fe92cc90b87f2c4d4ec8bba1",
+  "user_config_unchanged_during_run": true
+}

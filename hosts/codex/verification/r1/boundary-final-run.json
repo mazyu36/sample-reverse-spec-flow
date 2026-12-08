@@ -1,0 +1,20 @@
+{
+  "runner_sha256": "633351ac2bec7ed1db707f726e115e3a24ae3a2072fa57242036c76d0d6cbe34",
+  "container_home": "/home/me",
+  "codex_version": "codex-cli 0.162.0",
+  "binary_sha256": "7993e8a93e93611bdb9b1129c22dcb2036d52f5065f548aa841468cccf36046a",
+  "image_id": "sha256:8964d75a69c3713d5aaf3f2b4d1af8e661525cbea5e4228062bc30af90cf7cc7",
+  "model": "openai.gpt-6-astra",
+  "model_provider": "amazon-bedrock",
+  "user_config_snapshot_sha256": "efb4ff2554a559aad0dd7c966fbc8d918ccc7308fe92cc90b87f2c4d4ec8bba1",
+  "prompt_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "container_name": "reverse-spec-codex-347b22d4c998462c8a1b769444a87726",
+  "source": "/tmp/reverse-spec-codex-boundary-283_t_zp/source",
+  "workspace": null,
+  "readonly_artifacts": [],
+  "boundary": "Docker read-only root, source read-only, explicit workspace/output writes, no added capabilities, no daemon socket, fresh client state, hooks/MCP/apps disabled",
+  "client_settings_and_auth": "Read-only client configuration and optional AWS files remain accessible inside the container; these are runtime inputs, not analysis artifacts.",
+  "exit_code": 0,
+  "user_config_sha256_after": "efb4ff2554a559aad0dd7c966fbc8d918ccc7308fe92cc90b87f2c4d4ec8bba1",
+  "user_config_unchanged_during_run": true
+}

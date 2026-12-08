@@ -1,0 +1,44 @@
+{
+  "command": "bash selftest.sh",
+  "exit_code": 0,
+  "passed": 2631,
+  "failed": 0,
+  "completion_marker_present": true,
+  "log_sha256": "56006559d8403e77c6567161a5a7789ba0ff271b6e49913281420ad3705ee38c",
+  "log_note": "Full selftest includes deliberate invalid-byte probes; fingerprint is over raw bytes.",
+  "package_files_sha256": {
+    "hosts/README.md": "211301717406d56fd38de7620f05a6356cc5fe87f06aad34d418895bdf9ee413",
+    "hosts/codex/MEASURED.md": "c983cfbd6da8b7ebc8dbd1a4cd9b9e1252b66ac40f3e4561d7a133cd20231af6",
+    "hosts/codex/container-run.py": "633351ac2bec7ed1db707f726e115e3a24ae3a2072fa57242036c76d0d6cbe34",
+    "hosts/codex/container.Dockerfile": "7fc978da45665b00afb731beba479ea67ec1e74df3038aec54bceeeef8bd04b8",
+    "hosts/codex/entry.md": "888ea5480cabe5692f6824bd3013726c4248b6a3ac56ab9a69ce62314e2f0afb",
+    "hosts/codex/fixtures/counter/README.md": "6230d944b2b36bd2cce9d08b2b1e935aa0002843775e68ee5f6271d40dd34002",
+    "hosts/codex/fixtures/counter/counter.py": "aa8b25cd65744064243269fa5db28d2b495a6640b939f605822e8a88f33aaabd",
+    "hosts/codex/fixtures/counter/test_counter.py": "4ff094ba1d9df1067b8f7b6af60bb8f67e38d1b386bbd117ceab8db726f7902c",
+    "hosts/codex/placement.sh": "f8c88bb219dc9eb74482cece090249e987bda23e4d975de9a0aa236a41b8f855",
+    "hosts/codex/profile.env": "9e6141b9d39ea1d264b3afea3c802121fb3b03188c21fddf8687f56dafa72618",
+    "hosts/codex/selftest.sh": "a66760b7321e5ffb72e934dd1bc65d548bf44a7db4a91d905c9be3d88608e509",
+    "hosts/codex/setup.md": "51f9e19056064a51060196850c4394b8527a6d1f6094c7736717d6fdb41b16a0",
+    "hosts/codex/test-boundary.py": "828f7bbc8accedd9b7fbadadfaab736f65fb069e9430715590ce5d134ba91d75",
+    "templates/gates.sh": "987aadd4a302a4af80470488ad2ad183c2a3b40608c90d3ebec9402cd54234d6"
+  },
+  "initial_run": {
+    "passed": 2627,
+    "failed": 4,
+    "log_sha256": "1ec887d0edd4589ea2357a3282c56f7e100f74f313aec684daed3fb60f8785a3",
+    "resolved": [
+      "Source-index test now runs from the initialized specification Git root.",
+      "Restored required HOST.md section 5 reference; all non-heading content preserved.",
+      "Renamed an illustrative workspace path instead of expanding the provenance allowlist.",
+      "Generic container home replaces a hard-coded user home; final image, Bedrock execution, Phase4 and real boundary probes rerun."
+    ]
+  },
+  "other_validation": [
+    "Delivered runner and host placement match the successfully executed final package byte for byte.",
+    "Final package 3 unittest methods and Phase4: PASS34 FAIL0 INCOMPLETE0 WARN3; post-commit session PASS5 FAIL0 INCOMPLETE0 WARN0.",
+    "Read-only source/configuration, absent producer artifact, outward symlink, writable output and timeout/container cleanup verified with real Docker.",
+    "All evidence SHA-256 values checked; credential-pattern and home-path scans passed.",
+    "Japanese document lint/diff and final-hash verification recorded in editorial-checks.json."
+  ],
+  "scope": "Linux aarch64 Docker, Codex CLI 0.162.0 with existing Bedrock provider/model, bounded Counter maintenance fixture. No native sandbox, other OS/version, rebuild/playbook or large-codebase CLI-alone certification."
+}
