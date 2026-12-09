@@ -1291,6 +1291,8 @@ if [ -d "$_KREPO" ]; then
       bash -c '! LC_ALL=C grep -qE "for _leftover in .*(kiro|claude)" "$1" && LC_ALL=C grep -q "PLACED_PATHS" "$1"' _ "$SCRIPT_DIR/apply-host.sh"
     check "切り替え後: HOST-APPLIED に 2 件目が追記される（append-only）" \
       bash -c "[ \$(grep -cE '^[0-9]{4}-' '$_KREPO/spec-extraction/docs/knowledge/HOST-APPLIED') -ge 2 ]"
+    check "切り替え後: 配置時のフレームワーク版を記録する（生成時の記録やコメントを写さない）" \
+      bash -c 'actual=$(tail -1 "$1/spec-extraction/docs/knowledge/HOST-APPLIED" | awk "{print \$4}"); expected=$(git -C "$2" rev-parse --short HEAD 2>/dev/null || echo unknown); test "$actual" = "$expected"' _ "$_KREPO" "$SCRIPT_DIR"
     # 【生成物に触らない】specs/ に変更が無いこと。ここが崩れると作業中のリポジトリに使えない
     _spec_dirty=$( ( cd "$_KREPO" && git status --porcelain -- specs 2>/dev/null ) | head -3 )
     [ -z "$_spec_dirty" ] \
@@ -14128,8 +14130,8 @@ python3 - "$SPEC_REPO/spec-extraction/03-audit/gates.sh" "$SI_SHUF" <<'SHPY'
 import io, sys
 src, dst = sys.argv[1], sys.argv[2]
 s = io.open(src, encoding='utf-8').read()
-old = '\' "$srclist" "$refs" > "$tmpd/agg.tsv"'
-new = ('\' "$srclist" "$refs" > "$tmpd/agg.raw"\n'
+old = '\' "$srclist" "$tmpd/internal.txt" "$refs" > "$tmpd/agg.tsv"'
+new = ('\' "$srclist" "$tmpd/internal.txt" "$refs" > "$tmpd/agg.raw"\n'
        '  awk \'BEGIN{srand(7)}{print rand() "\\t" $0}\' "$tmpd/agg.raw" '
        '| LC_ALL=C sort | cut -f2- > "$tmpd/agg.tsv"\n  true')
 assert s.count(old) == 1, 'shuffle hook not found'

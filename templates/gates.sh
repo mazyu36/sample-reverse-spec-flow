@@ -5226,6 +5226,9 @@ run_source_index() {
   local -a si_files=(); local si_f
   while IFS= read -r si_f; do si_files+=("$si_f"); done < "$tmpd/specs.txt"
   [ "${#si_files[@]}" -gt 0 ] || { echo "ERROR: 仕様ファイルが 0 件（走査対象が無い）" >&2; rm -rf "$tmpd"; return 2; }
+  find "$REPO_ROOT" -name .git -prune -o -type f -name '*.md' -print \
+    | awk -v root="$REPO_ROOT/" 'substr($0, 1, length(root)) == root { print substr($0, length(root) + 1) }' \
+    > "$tmpd/internal.txt" || { rm -rf "$tmpd"; return 2; }
   # 【awk の正規表現リテラルに `/` は書けない】`[A-Za-z0-9_./-]` の `/` が `/.../` を終端し
   # `nonterminated character class` で異常終了する。**以前は `2>/dev/null` がこれを隠して
   # 「引用 0 件」を静かに返していた**（実測）。文字列で渡して動的正規表現にする。
@@ -5274,8 +5277,9 @@ run_source_index() {
   # 全レコードで NR == FNR が真になり、引用が 1 件も集計されない**（実測で確認）。
   # そのとき件数は全部 0 になり「解決できない引用 0 件」として **PASS に転ぶ**。
   # `FILENAME` で明示的に判別する（空ファイルでも取り違えない）。
-  awk -F'\t' -v resolve="$resolve" -v srclist="$srclist" '
+  awk -F'\t' -v resolve="$resolve" -v srclist="$srclist" -v internal_list="$tmpd/internal.txt" '
     function base(p) { n = split(p, a, "/"); return a[n] }
+    FILENAME == internal_list { internal_by_rel[$0] = 1; next }
     FILENAME == srclist {             # 解析対象の一覧
       by_rel[$0] = 1
       b = base($0)
@@ -5285,9 +5289,8 @@ run_source_index() {
     }
     {
       spec = $1; ref = $2; total++
-      # 仕様リポジトリ自身の .md への参照は「ソース」ではない（別の関心事＝仕様間参照）。
-      # **これを「解決できない引用」に混ぜると偽の穴に見える**（参考実装で実測 88 件）。
-      if (ref ~ /\.md$/) { internal++; next }
+      # 拡張子だけで除外すると、原典のREADMEなどへの引用も仕様間参照になってしまう。
+      if (!(ref in by_rel) && (ref in internal_by_rel)) { internal++; next }
       if (resolve == 0) { hit[ref "\t" spec]++; src_total[ref]++; nsrc[ref] = 1; next }
       r = ""
       if (ref in by_rel) { r = ref }
@@ -5327,7 +5330,7 @@ run_source_index() {
       n = 0; for (r in src_total) n++
       print "S\tindexed\t" n
     }
-  ' "$srclist" "$refs" > "$tmpd/agg.tsv" || {
+  ' "$srclist" "$tmpd/internal.txt" "$refs" > "$tmpd/agg.tsv" || {
     echo "ERROR: 引用の集計（awk）が失敗しました" >&2
     rm -rf "$tmpd"; return 2
   }

@@ -1,0 +1,39 @@
+{
+  "no_source_or_credentials_mounted": true,
+  "host_security_settings_unchanged": true,
+  "probes": [
+    {
+      "variant": "default-user",
+      "flags": [],
+      "user": "1000:1000",
+      "exit_code": 1,
+      "failure_kind": "namespace creation denied"
+    },
+    {
+      "variant": "unconfined-user",
+      "flags": [
+        "--security-opt",
+        "seccomp=unconfined",
+        "--security-opt",
+        "apparmor=unconfined"
+      ],
+      "user": "1000:1000",
+      "exit_code": 1,
+      "failure_kind": "loopback RTM_NEWADDR denied"
+    },
+    {
+      "variant": "unconfined-root-net",
+      "flags": [
+        "--security-opt",
+        "seccomp=unconfined",
+        "--security-opt",
+        "apparmor=unconfined",
+        "--cap-add",
+        "NET_ADMIN"
+      ],
+      "user": "0:0",
+      "exit_code": 1,
+      "failure_kind": "loopback RTM_NEWADDR denied"
+    }
+  ]
+}

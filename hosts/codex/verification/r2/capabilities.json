@@ -1,0 +1,244 @@
+{
+  "measured_on": "2026-12-08",
+  "scope": {
+    "os": "Linux",
+    "architecture": "aarch64",
+    "cli": "0.162.0",
+    "boundary": "explicit Docker",
+    "provider": "amazon-bedrock",
+    "model": "openai.gpt-6-astra",
+    "no_model_or_provider_overrides": true
+  },
+  "native_agents": {
+    "spawn": "observed",
+    "parallel_overlap_seconds": 2.035984516143799,
+    "fresh_context": true,
+    "producer_artifact_readable": true,
+    "canary_content_absent_from_prompt": true,
+    "default_active_children": 3,
+    "default_active_including_parent": 4,
+    "next_spawn_error": "collab spawn failed: agent thread limit reached",
+    "configured_limit": 2,
+    "configured_active_children": 2,
+    "configured_active_including_parent": 3,
+    "direct_shell_disabled": true,
+    "grandchild_shell_also_disabled": true,
+    "other_tools_remain": [
+      "functions.request_user_input",
+      "functions.apply_patch",
+      "functions.get_goal",
+      "functions.create_goal",
+      "functions.update_goal",
+      "clock.curr_time",
+      "clock.sleep",
+      "collaboration.followup_task",
+      "collaboration.interrupt_agent",
+      "collaboration.list_agents",
+      "collaboration.send_message",
+      "collaboration.spawn_agent",
+      "collaboration.wait_agent",
+      "multi_tool_use.parallel"
+    ],
+    "child_readonly_label_prevents_workspace_write": false,
+    "exclusive_empty_probe_file_created": true,
+    "native_close_tool_exposed": false
+  },
+  "nested_instructions": {
+    "startup_cwd_chain_marker_loaded_before_tools": true,
+    "opening_nested_file_before": "NONE",
+    "opening_nested_file_after": "NONE",
+    "opening_nested_file_autoload": false
+  },
+  "command_execution": {
+    "default_initial_yield_seconds": 10.0011,
+    "yield_killed_process": false,
+    "completed_sleep_seconds": 35.00032353401184,
+    "completed_exit_code": 0,
+    "hard_timeout_parameter_exposed": false,
+    "infinite_or_maximum_duration_established": false
+  },
+  "output": {
+    "schema_default_budget_tokens": 10000,
+    "probe_lines": 25000,
+    "tool_reported_original_token_count": 543757,
+    "truncated": true,
+    "first_marker_survived": true,
+    "last_marker_survived": true,
+    "exact_effective_hard_threshold_established": false
+  },
+  "rollout_audit": [
+    {
+      "probe": "default-capabilities",
+      "cli": "codex-cli 0.162.0",
+      "model": "openai.gpt-6-astra",
+      "provider": "amazon-bedrock",
+      "image_id": "sha256:8964d75a69c3713d5aaf3f2b4d1af8e661525cbea5e4228062bc30af90cf7cc7",
+      "runner_sha256": "aaa78af4d9ea5d31e7e01faa2c023b414102ce8a0e71ff79b8f87307cabf9a88",
+      "user_config_unchanged": true,
+      "agents_limit": null,
+      "rollout_files": [
+        {
+          "sha256": "818e562a8230597d9e841eca03536d64df210cd2314a89a23a941b60c0bd4d91",
+          "bytes": 270949,
+          "tool_call_counts": {
+            "spawn_agent": 4,
+            "list_agents": 1,
+            "exec_command": 4,
+            "interrupt_agent": 3,
+            "write_stdin": 2
+          }
+        },
+        {
+          "sha256": "960b4e58754b9f69be1376f51196f76eb135843983fc6cbcb479ff064a28d72a",
+          "bytes": 60657,
+          "tool_call_counts": {
+            "exec_command": 1,
+            "sleep": 1
+          }
+        },
+        {
+          "sha256": "6c1ef489b638afaf5aa7a13b1d20130fbf702d1779c4bd0347a1c218f5e9f5e5",
+          "bytes": 60723,
+          "tool_call_counts": {
+            "exec_command": 1,
+            "sleep": 1
+          }
+        },
+        {
+          "sha256": "cb2d407ff91f10d9fd24b3225420bb130700c4e47685e75b7b36a04aaa35e628",
+          "bytes": 60658,
+          "tool_call_counts": {
+            "exec_command": 1,
+            "sleep": 1
+          }
+        }
+      ],
+      "tool_call_counts": {
+        "spawn_agent": 4,
+        "list_agents": 1,
+        "exec_command": 7,
+        "interrupt_agent": 3,
+        "write_stdin": 2,
+        "sleep": 3
+      },
+      "observed_capacity_errors": 1
+    },
+    {
+      "probe": "configured-agent-limit",
+      "cli": "codex-cli 0.162.0",
+      "model": "openai.gpt-6-astra",
+      "provider": "amazon-bedrock",
+      "image_id": "sha256:8964d75a69c3713d5aaf3f2b4d1af8e661525cbea5e4228062bc30af90cf7cc7",
+      "runner_sha256": "40c9bd08f47d891194ebc3f66127e5bba2930079993fecf6f7bce1458cf4ff50",
+      "user_config_unchanged": true,
+      "agents_limit": 2,
+      "rollout_files": [
+        {
+          "sha256": "f30ab1a3929330be0ba8d84678b9e61c3ee18f05a050acfe83a882b0e09dbe2c",
+          "bytes": 101319,
+          "tool_call_counts": {
+            "spawn_agent": 3,
+            "list_agents": 1,
+            "exec_command": 3,
+            "interrupt_agent": 2
+          }
+        },
+        {
+          "sha256": "8b06e58a5c0784cfd551d583c810864582b6735e8dee096d4d171cc35d5d8025",
+          "bytes": 64762,
+          "tool_call_counts": {
+            "exec_command": 2,
+            "sleep": 1
+          }
+        },
+        {
+          "sha256": "5f2b7dff396b9774005d16202b58b20c5a4182814952bfe4c24c459837e67a86",
+          "bytes": 63484,
+          "tool_call_counts": {
+            "exec_command": 2,
+            "sleep": 1
+          }
+        }
+      ],
+      "tool_call_counts": {
+        "spawn_agent": 3,
+        "list_agents": 1,
+        "exec_command": 7,
+        "interrupt_agent": 2,
+        "sleep": 2
+      },
+      "observed_capacity_errors": 1
+    },
+    {
+      "probe": "native-restriction-depth",
+      "cli": "codex-cli 0.162.0",
+      "model": "openai.gpt-6-astra",
+      "provider": "amazon-bedrock",
+      "image_id": "sha256:5e4252366b8008ad4e1112e076101becb3ec384826d0c99ebadba1df06432b00",
+      "runner_sha256": "d72b66b4b04faf8e51c130bfbd3abd7c268b60a740c2e2623780ca5f14f3d946",
+      "user_config_unchanged": true,
+      "agents_limit": null,
+      "rollout_files": [
+        {
+          "sha256": "97ad5a5c7a36f61214267ac792ec97d7148646c3fc573627864c1273d58273c9",
+          "bytes": 116524,
+          "tool_call_counts": {
+            "spawn_agent": 2,
+            "wait_agent": 3,
+            "exec_command": 1
+          }
+        },
+        {
+          "sha256": "013a71252c667d84e74cdb4046e39724f07a5cb9924da248b8ec57ed85625125",
+          "bytes": 64793,
+          "tool_call_counts": {
+            "exec_command": 1
+          }
+        },
+        {
+          "sha256": "a4ec3106b002938126442aff75bacb7f5cb22f5bbdd50ca7d6165ed119b45e5e",
+          "bytes": 75608,
+          "tool_call_counts": {
+            "spawn_agent": 1,
+            "wait_agent": 1
+          }
+        },
+        {
+          "sha256": "29ae816b8ed628c9b3b8a27f01f0210e22f54df0576e91406d8e94643e49f4c2",
+          "bytes": 56843,
+          "tool_call_counts": {}
+        }
+      ],
+      "tool_call_counts": {
+        "spawn_agent": 3,
+        "wait_agent": 4,
+        "exec_command": 2
+      },
+      "observed_capacity_errors": 0
+    },
+    {
+      "probe": "autoload-open",
+      "cli": "codex-cli 0.162.0",
+      "model": "openai.gpt-6-astra",
+      "provider": "amazon-bedrock",
+      "image_id": "sha256:8964d75a69c3713d5aaf3f2b4d1af8e661525cbea5e4228062bc30af90cf7cc7",
+      "runner_sha256": "aaa78af4d9ea5d31e7e01faa2c023b414102ce8a0e71ff79b8f87307cabf9a88",
+      "user_config_unchanged": true,
+      "agents_limit": null,
+      "rollout_files": [
+        {
+          "sha256": "9819c6350e685697a2da597e6d3381fa424e3c84ae0263da39b2d192eeea12a9",
+          "bytes": 61940,
+          "tool_call_counts": {
+            "exec_command": 2
+          }
+        }
+      ],
+      "tool_call_counts": {
+        "exec_command": 2
+      },
+      "observed_capacity_errors": 0
+    }
+  ],
+  "privacy": "Only whitelisted observations, tool names, counts and hashes are exported. Raw sessions, credentials, configuration, absolute user paths and provider provenance data are not exported."
+}

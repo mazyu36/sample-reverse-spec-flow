@@ -49,6 +49,7 @@ def vendor_root():
 def run(args):
     source = args.source.resolve(strict=True)
     workspace = args.workspace.resolve(strict=True) if args.workspace else None
+    working_directory = args.cwd.resolve(strict=True) if args.cwd else workspace
     output = args.output.resolve()
     if source == Path("/") or not source.is_dir():
         raise ValueError("source must be a directory below the filesystem root")
@@ -56,6 +57,12 @@ def run(args):
         raise ValueError("source and workspace must be disjoint directories")
     if workspace and not (workspace / "spec-extraction/03-audit/gates.sh").is_file():
         raise ValueError("workspace must be an initialized specification repository")
+    if args.cwd and (
+        not workspace or not working_directory.is_dir() or not contains(workspace, working_directory)
+    ):
+        raise ValueError("cwd must be a directory within the specification workspace")
+    if args.agents_limit is not None and args.agents_limit < 1:
+        raise ValueError("agents limit must be positive")
     if contains(source, output) or (workspace and contains(workspace, output)):
         raise ValueError("output must be outside source and workspace")
     if output.exists() and any(output.iterdir()):
@@ -76,6 +83,21 @@ def run(args):
     image = subprocess.check_output(
         ["docker", "image", "inspect", args.image, "--format", "{{.Id}}"], text=True
     ).strip()
+    git_identity = {}
+    if workspace:
+        for role in ["AUTHOR", "COMMITTER"]:
+            for field, setting in [("NAME", "user.name"), ("EMAIL", "user.email")]:
+                variable = f"GIT_{role}_{field}"
+                value = os.environ.get(variable)
+                if not value:
+                    result = subprocess.run(
+                        ["git", "-C", str(workspace), "config", "--get", setting],
+                        stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True,
+                    )
+                    if result.returncode == 0:
+                        value = result.stdout.rstrip("\n")
+                if value:
+                    git_identity[variable] = value
     prompt = args.prompt_file.read_text()
     if args.command_json:
         execution = json.loads(args.command_json.read_text())
@@ -98,7 +120,10 @@ def run(args):
             "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
             "--read-only", "--tmpfs", "/tmp:rw,nosuid,nodev",
             "-e", f"HOME={CONTAINER_HOME}",
+            "-e", f"PATH=/opt/codex/{target}/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         ]
+        for variable, value in git_identity.items():
+            command.extend(["-e", f"{variable}={value}"])
 
         def mount(origin, destination, readonly=True):
             if "," in str(origin) or "," in str(destination):
@@ -120,18 +145,22 @@ def run(args):
         for artifact in artifacts:
             mount(artifact, artifact)
         mount(output, "/run/reverse-spec-output", False)
-        command.extend(["--workdir", str(workspace) if workspace else "/tmp", args.image])
+        command.extend(["--workdir", str(working_directory) if working_directory else "/tmp", image])
 
         if execution:
             command.extend(execution)
         else:
             command.extend([
                 f"/opt/codex/{target}/bin/codex", "exec",
-                "--ephemeral", "--json", "--skip-git-repo-check",
+                "--json", "--skip-git-repo-check",
                 "--sandbox", "danger-full-access",
                 "-c", 'web_search="disabled"',
                 "-o", "/run/reverse-spec-output/final.md",
             ])
+            if not args.capture_rollout:
+                command.append("--ephemeral")
+            if args.agents_limit is not None:
+                command.extend(["-c", f"agents.max_concurrent_threads_per_session={args.agents_limit}"])
             for feature in [
                 "apps", "plugins", "hooks", "browser_use", "browser_use_external",
                 "browser_use_full_cdp_access", "computer_use", "image_generation", "view_image",
@@ -149,6 +178,7 @@ def run(args):
             "codex_version": version,
             "binary_sha256": digest(native),
             "image_id": image,
+            "image_reference": args.image,
             "model": settings.get("model"),
             "model_provider": settings.get("model_provider"),
             "user_config_snapshot_sha256": hashlib.sha256(config_bytes).hexdigest(),
@@ -156,6 +186,10 @@ def run(args):
             "container_name": container,
             "source": str(source),
             "workspace": str(workspace) if workspace else None,
+            "working_directory": str(working_directory) if working_directory else "/tmp",
+            "agents_limit": args.agents_limit,
+            "capture_rollout": args.capture_rollout,
+            "git_identity_forwarded": sorted(git_identity),
             "readonly_artifacts": [str(path) for path in artifacts],
             "boundary": "Docker read-only root, source read-only, explicit workspace/output writes, "
             "no added capabilities, no daemon socket, fresh client state, hooks/MCP/apps disabled",
@@ -184,7 +218,40 @@ def run(args):
         record["user_config_unchanged_during_run"] = (
             record["user_config_snapshot_sha256"] == record["user_config_sha256_after"]
         )
-        (output / "run.json").write_text(json.dumps(record, indent=2) + "\n")
+        record["rollouts"] = []
+        with tempfile.TemporaryDirectory(prefix=".codex-export-", dir=output) as export:
+            staged = Path(export)
+            if args.capture_rollout:
+                destination_root = output / "rollouts"
+                sessions = state / "sessions"
+                capture_error = None
+                if sessions.is_symlink() or not contains(state, sessions.resolve()):
+                    capture_error = "session directory is outside client state"
+                elif destination_root.exists() or destination_root.is_symlink():
+                    capture_error = "rollout destination already exists"
+                if capture_error:
+                    record["capture_error"] = capture_error
+                    record["execution_exit_code"] = record["exit_code"]
+                    record["exit_code"] = record["exit_code"] or 1
+                else:
+                    captured = staged / "rollouts"
+                    captured.mkdir()
+                    for log in sorted(sessions.rglob("*.jsonl")):
+                        if log.is_symlink() or not log.is_file() or not contains(state, log.resolve()):
+                            continue
+                        relative = log.relative_to(sessions)
+                        destination = captured / relative
+                        destination.parent.mkdir(parents=True, exist_ok=True)
+                        shutil.copyfile(log, destination)
+                        record["rollouts"].append({
+                            "path": str(Path("rollouts") / relative),
+                            "sha256": digest(destination),
+                        })
+                    captured.rename(destination_root)
+            metadata = staged / "run.json"
+            metadata.write_text(json.dumps(record, indent=2) + "\n")
+            # The container can plant output symlinks; replacing the entry avoids following them on the host.
+            os.replace(metadata, output / "run.json")
         print(json.dumps({"exit_code": record["exit_code"], "output": str(output)}))
         return record["exit_code"]
 
@@ -199,6 +266,9 @@ def main():
     )
     parser.add_argument("--source", type=Path, required=True)
     parser.add_argument("--workspace", type=Path)
+    parser.add_argument("--cwd", type=Path)
+    parser.add_argument("--agents-limit", type=int)
+    parser.add_argument("--capture-rollout", action="store_true")
     parser.add_argument("--read-dir", type=Path, action="append", default=[])
     parser.add_argument("--prompt-file", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

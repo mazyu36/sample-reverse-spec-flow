@@ -1,0 +1,48 @@
+{
+  "skill": "yomiyasu",
+  "version": "3.4.1",
+  "files": [
+    {
+      "path": "hosts/codex/setup.md",
+      "final_sha256": "dfe6195c2baec7a2576d7ea0c70e5c872111fdac015d6d2ce617339a8d123d5c",
+      "run": "20261208T122808Z-78bb782a",
+      "attempt": 1,
+      "run_exit_code": 0,
+      "verify_exit_code": 0,
+      "mode": "rewrite",
+      "doc_type": "manual",
+      "checks": [
+        "lint",
+        "diff",
+        "final_hash_match"
+      ],
+      "meaning_risk_candidates": 0,
+      "changes": 0,
+      "retained_candidates": [
+        {
+          "type": "sentence_end_repetition",
+          "line": 42,
+          "reason": "Distinct optional-argument instructions use natural manual sentence endings; changing their function or connecting unrelated instructions would not improve clarity."
+        }
+      ],
+      "limits": "Records execution and byte correspondence, not an automatic editorial or semantic pass."
+    }
+  ],
+  "current_whole_file_records": [
+    {
+      "document": "hosts/codex/MEASURED.md",
+      "sha256": "08d33fa6ebd84f29eabe0bd25fe49235b7cd13742f54f436d28f15fc700dd40a",
+      "run_exit_code": 0,
+      "verify_exit_code": 0,
+      "scope": "actual whole-file lint/diff invocation and final-record verification; not a source-semantic or automatic readability approval"
+    },
+    {
+      "document": "templates/specs-AGENTS.md.template",
+      "sha256": "82cda991312e0f738ba2ce72a9024ddbeb4d451e503e14e949cbbaf00d896489",
+      "run_exit_code": 0,
+      "verify_exit_code": 0,
+      "scope": "actual whole-file lint/diff invocation and final-record verification; not a source-semantic or automatic readability approval"
+    }
+  ],
+  "record_set_sha256": "da72cfcdc5f1f3deeb233b0edf3d021b74f676488f990f5c4b0de4740e6c0f20"
+}

@@ -38,8 +38,44 @@ for name,status in [("README.md","Verified"),("README_ja.md","検証済み")]:
  assert all(value in row for value in ("Linux aarch64","Docker","Bedrock","maintenance","hosts/codex/MEASURED.md")),name' "$SCRIPT_DIR"
 check "codex: 配置した Python 実行ファイルの構文が有効" \
   python3 -c 'import ast,pathlib,sys; ast.parse(pathlib.Path(sys.argv[1]).read_text())' "$_CDXREPO/spec-extraction/03-audit/codex-container/container-run.py"
+check "codex: 読者規範の項目数と参照ファイル数が本文の実数に一致する" \
+  python3 -c 'import pathlib,re,sys
+s=pathlib.Path(sys.argv[1]).read_text()
+table=s.split("## 2.",1)[1].split("###",1)[0]
+declared=re.search(r"次の (\d+) つ",table)
+rows=[line for line in table.splitlines() if line.startswith("|") and not re.fullmatch(r"[|: -]+",line)][1:]
+assert len(rows)==3
+if declared: assert len(rows)==int(declared[1])
+references=s.split("### 断定する前に確認するもの",1)[1].split("## 3.",1)[0]
+declared_files=re.search(r"次の (\d+) ファイル",references)
+paths=re.findall(r"^- (?:\*\*)?`([^`]+)`",references,re.M)
+assert len(paths)==4 and len(set(paths))==4
+if declared_files: assert len(paths)==int(declared_files[1])
+assert sum(path.startswith("specs/") for path in paths)==2
+assert sum(path.startswith("spec-extraction/") for path in paths)==2' "$_CDXREPO/specs/AGENTS.md"
 check "source-index: 参照件数が path:line の集計で、SPEC-ID を含まないことを表示する" \
   bash -c 'cd "$1" && bash spec-extraction/03-audit/gates.sh source-index >/dev/null && grep -q "path:line 参照（SPEC-IDリンクを除外" specs/source-index.md' _ "$_CDXREPO"
+
+_CDXSI="$WORK/codex-index-probe"
+_CDXSISRC="$WORK/codex-index-source"
+cp -R "$_CDXREPO" "$_CDXSI"
+mkdir -p "$_CDXSISRC"
+printf 'original source documentation\n' > "$_CDXSISRC/README.md"
+printf 'repository documentation\n' > "$_CDXSI/README.md"
+printf '# Probe\n`README.md:1`\n`specs/overview.md:1`\n`missing-probe.md:1`\n' > "$_CDXSI/specs/modules/doc-probe.md"
+python3 - "$_CDXSI" "$_CDXSISRC" <<'CDXINDEX'
+import pathlib, re, sys
+p = pathlib.Path(sys.argv[1]) / "spec-extraction/00-ingestion/gate-config.env"
+p.write_text(re.sub(r"^SOURCE_PATH=.*$", "SOURCE_PATH='" + sys.argv[2] + "'", p.read_text(), flags=re.M))
+CDXINDEX
+check "source-index: 原典のMarkdown、実在する内部文書、不明なMarkdownを区別する" \
+  bash -c 'cd "$1" && bash spec-extraction/03-audit/gates.sh source-index >/dev/null && python3 - "$1/specs/source-index.md" <<'"'"'CDXINDEX'"'"'
+import pathlib, sys
+s = pathlib.Path(sys.argv[1]).read_text()
+assert "| `README.md` |" in s and "specs/modules/doc-probe.md" in s
+assert "| `specs/overview.md` |" not in s
+assert "| `missing-probe.md` |" in s
+CDXINDEX' _ "$_CDXSI"
 
 mkdir -p "$_CDXREPO/.codex"
 printf 'model_provider = "existing-provider"\nmodel = "existing-model"\n' > "$_CDXREPO/.codex/config.toml"

@@ -1,0 +1,10 @@
+{
+  "scope": "Disposable owned fixture only; no original DuckDB source mounted",
+  "old_runner_base": "983a5f20b25348bd7ad29e1ebe5f4a9caf891436",
+  "old_runner_sha256": "633351ac2bec7ed1db707f726e115e3a24ae3a2072fa57242036c76d0d6cbe34",
+  "old_exit_code": 0,
+  "source_marker_sha256_before": "ee243d92dbf53b12eaeeefba41b75a07433eed0603d72be5059635bb8f5fbfc6",
+  "source_marker_sha256_after": "cb978c493e7717c4256c0b799f7a48f3df12406ed2019bfbd67a0016f2951146",
+  "old_marker_was_overwritten": true,
+  "old_output_entry_is_symlink": true
+}

@@ -1,0 +1,141 @@
+{
+  "record_type": "sanitized R2 observations and bounded status, not adapter-wide certification",
+  "as_of": "2026-12-09",
+  "codex_cli": "0.162.0",
+  "platform": "Linux aarch64",
+  "provider": "amazon-bedrock",
+  "current_boundary": {
+    "runner_sha256": "44f8aeffad09458b22c4e5ae577edde76d916514c05c3cfda3737afabd4e6e0e",
+    "image_id": "sha256:5e4252366b8008ad4e1112e076101becb3ec384826d0c99ebadba1df06432b00",
+    "summary_sha256": "b69845664b12231782ea746896026b07e6676700e30efa020885097924348e2c",
+    "passed": true,
+    "checks": {
+      "source_read": true,
+      "source_write_errno": 30,
+      "config_write_errno": 30,
+      "symlink_escape_errno": 2,
+      "producer_read_errno": 2,
+      "output_write": true,
+      "codex_on_path": true,
+      "metrics_column_available": true,
+      "cpp_json_census_available": true
+    },
+    "source_unchanged": true,
+    "host_metadata_replaces_planted_symlink": true,
+    "host_capture_rejects_planted_directory": true,
+    "host_capture_rejects_escaped_session_directory": true,
+    "timeout_exit": 124,
+    "timeout_container_removed": true,
+    "selected_runs": {
+      "source-only": {
+        "run_sha256": "416aa95b99292a767f8fdec713f8d68d81d2d96985687c988f00bfe4e1f52aa8",
+        "runner_sha256": "44f8aeffad09458b22c4e5ae577edde76d916514c05c3cfda3737afabd4e6e0e",
+        "image_id": "sha256:5e4252366b8008ad4e1112e076101becb3ec384826d0c99ebadba1df06432b00",
+        "exit_code": 0
+      },
+      "timeout": {
+        "run_sha256": "0afb871169f049789a9f9654d2cdf03e8607a479792ede5b5c228bce64e68c50",
+        "runner_sha256": "44f8aeffad09458b22c4e5ae577edde76d916514c05c3cfda3737afabd4e6e0e",
+        "image_id": "sha256:5e4252366b8008ad4e1112e076101becb3ec384826d0c99ebadba1df06432b00",
+        "exit_code": 124
+      },
+      "capture": {
+        "run_sha256": "4469c4017dad978945b55bd7b32b9e21b38bd2b6437a992b42163b3e0135476d",
+        "runner_sha256": "44f8aeffad09458b22c4e5ae577edde76d916514c05c3cfda3737afabd4e6e0e",
+        "image_id": "sha256:5e4252366b8008ad4e1112e076101becb3ec384826d0c99ebadba1df06432b00",
+        "exit_code": 0
+      },
+      "planted-metadata": {
+        "run_sha256": "ace6b47973d49fc3b64d93e2c31c3bec4c8801e9bfd320dc68a35466b4bab922",
+        "runner_sha256": "44f8aeffad09458b22c4e5ae577edde76d916514c05c3cfda3737afabd4e6e0e",
+        "image_id": "sha256:5e4252366b8008ad4e1112e076101becb3ec384826d0c99ebadba1df06432b00",
+        "exit_code": 0
+      }
+    }
+  },
+  "framework_selftest": {
+    "passed": 2635,
+    "failed": 0,
+    "log_sha256": "b89892bad3d84bec982232f1c527624df06a335e630849abb9ce9691d0a3cc05"
+  },
+  "codex_targeted_selftest": {
+    "passed": 16,
+    "failed": 0,
+    "log_sha256": "35c1952195c004c4ca18e1aac19513e19c655191f5fe45a3072fcd7cffa540ca"
+  },
+  "java": {
+    "independent_jobs": 10,
+    "jobs_exit_zero": 10,
+    "comparison_verdicts": {
+      "data": "UPHELD",
+      "entrypoints": "UPHELD",
+      "consistency": "UPHELD",
+      "artifact_forms": "UPHELD",
+      "density_types": "UPHELD"
+    },
+    "all_lenses_upheld": true,
+    "formal_phase4": {
+      "status": "observed",
+      "actual_exit_code": 0,
+      "completion_record_sha256": "8d117b0eaa1684b15d98c5661c051bec67d6d62246ad39b2f277e2801a098be6"
+    },
+    "summary_sha256": "78b4ead6d3430f8c9bab514d2f6a81f27c52a70eb19dac5c8d53ab8f12fe7603"
+  },
+  "counter_rebuild": {
+    "independent_jobs": 10,
+    "jobs_exit_zero": 10,
+    "comparison_verdicts": {
+      "data": "UPHELD",
+      "entrypoints": "UPHELD",
+      "consistency": "UPHELD",
+      "artifact_forms": "UPHELD",
+      "density_types": "UPHELD"
+    },
+    "all_lenses_upheld": true,
+    "formal_phase4": {
+      "status": "observed",
+      "actual_exit_code": 0,
+      "completion_record_sha256": "70000824439878fbfd05e5417d0ee781867c29a1e3c0702d9d1bada2149f41ec"
+    },
+    "summary_sha256": "01fa00649de051793bb8aecb000c2b199b0ca0a9a0efa2e178b0f24c26ed07c7",
+    "current_eligible_audit_jobs": 10,
+    "current_total_audit_executions_including_preserved_schema_failures": 12,
+    "current_composed_summary_sha256": "0382c4a5db8d0f93222aa4c5eaba437b119a3b33d3ed70afe30a5cae2a77f2f8",
+    "upstream_analysis_source_jobs": 6,
+    "upstream_analysis_source_fabricated": 0
+  },
+  "duckdb": {
+    "source_commit": "f77eea91598a6ecb683ee06e8f0af634a787d81b",
+    "registered_source_blocks": 344,
+    "source_and_metadata_verification": "344 current source blocks checked by688 exact-current source roles,409 metadata units accounted; subsequent whole-scope audit found concrete coverage gaps, repairs and fresh verification remain pending",
+    "completion_declared": false,
+    "selected_native_runtime": {
+      "date": "2026-12-08",
+      "machine": "aarch64",
+      "smoke_selected": 16,
+      "smoke_passed": 16,
+      "api_selected": 233,
+      "api_passed": 233,
+      "sql_files_selected": 5,
+      "sql_files_passed": 5,
+      "api_sql_skipped": 0,
+      "result_sha256": "95b32a71b22a5fd7c0e18e77baa1a2b9e983114cd71020b35950e15463ffa1c0",
+      "link_adjusted_cli": true,
+      "source_unchanged": true
+    },
+    "whole_scope_final_audit": {
+      "status": "completed_with_findings",
+      "actual_jobs": 10,
+      "all_lenses_upheld": false,
+      "summary_sha256": "6df6b3ad56f041c2a802d8c8da019babfd14fc3844d7b5d13da3decec18c8adc"
+    }
+  },
+  "git_checkpoint": "Earlier failed temporary repository commits have not been retried. Checkpoint creation is separate from source verification and formal gate results.",
+  "completion": {
+    "r2_adapter_wide_completion": false,
+    "duckdb_completion": false,
+    "cross_platform_certification": false
+  },
+  "historical_results": "Earlier failed builds, discovery, QEMU deadline tests, and pre-repair reviews remain historical evidence. Current boundary success does not certify prior runner host-export security.",
+  "privacy": "Only selected observations and file digests are included. Raw sessions, authentication material, connection settings, and opaque provider values are excluded."
+}

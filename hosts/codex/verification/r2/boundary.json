@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "host_forbidden_files_existed": true,
+  "checks": {
+    "source_read": true,
+    "source_write_errno": 30,
+    "config_write_errno": 30,
+    "symlink_escape_errno": 2,
+    "producer_read_errno": 2,
+    "output_write": true,
+    "codex_on_path": true,
+    "metrics_column_available": true,
+    "cpp_json_census_available": true
+  },
+  "source_unchanged": true,
+  "git_identity": {
+    "author_resolved": true,
+    "committer_resolved": true,
+    "commit_attempted": false
+  },
+  "nested_working_directory": true,
+  "capture_only_regular_session_files": true,
+  "host_metadata_replaces_planted_symlink": true,
+  "host_capture_rejects_planted_directory": true,
+  "host_capture_rejects_escaped_session_directory": true,
+  "invalid_options_rejected_before_execution": true,
+  "timeout_exit": 124,
+  "timeout_container_removed": true
+}
